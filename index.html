@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vector168 Tennis Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#E91E8C;--gl:#FF2D9B;--gg:#FF6EC7;
+  --gold:#2979FF;--golL:#448AFF;
+  --dark:#0B0E2D;--d2:#111435;--d3:#161940;
+  --surf:#3D3B8E;--bdr:#4B47A5;
+  --txt:#FFFFFF;--muted:#FF69B4;--dim:#FF1493;
+  --red:#FF1744
+}
+body{font-family:'Kanit',sans-serif;background:var(--dark);color:var(--txt);min-height:100vh;overflow-x:hidden;width:100%;max-width:100vw}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(233,30,140,.15)1px,transparent 1px),linear-gradient(90deg,rgba(233,30,140,.15)1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0}
+.z{position:relative;z-index:1}
+/* HEADER */
+header{background:linear-gradient(180deg,#0d1240,rgba(13,18,64,.98));border-bottom:1px solid var(--bdr);padding:0 20px;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.hi{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-ic{width:38px;height:38px;background:linear-gradient(135deg,#E91E8C,#2979FF);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.logo-tx .mn{font-size:15px;font-weight:700}
+.logo-tx .sb{font-size:10px;color:var(--gold);letter-spacing:2px;text-transform:uppercase}
+.ha{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn-o{background:transparent;border:1px solid #FF1493;color:#FF69B4;padding:7px 16px;border-radius:6px;font-family:'Kanit',sans-serif;font-size:13px;cursor:pointer;transition:all .2s;font-weight:600}
+.btn-o:hover{border-color:#E91E8C;color:#FF6EC7}
+.btn-p{background:linear-gradient(135deg,#E91E8C,#C2185B);border:none;color:#fff;padding:7px 18px;border-radius:6px;font-family:'Kanit',sans-serif;font-size:13px;cursor:pointer;font-weight:600;transition:all .2s}
+.btn-adm{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.4);color:#60A5FA;padding:7px 14px;border-radius:6px;font-family:'Kanit',sans-serif;font-size:12px;cursor:pointer}
+.ubadge{display:flex;align-items:center;gap:8px;background:var(--surf);border:1px solid var(--bdr);padding:5px 12px 5px 6px;border-radius:20px}
+.uav{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--g),var(--gold));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+/* PAGES */
+.page{display:none}.page.active{display:block}
+/* HOME */
+.hero{padding:70px 20px 50px;text-align:center}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(233,30,140,.15);border:1px solid rgba(233,30,140,.6);padding:4px 14px;border-radius:20px;font-size:11px;color:#FF6EC7;letter-spacing:2px;margin-bottom:20px;text-transform:uppercase}
+.hero h1{font-size:clamp(28px,5vw,52px);font-weight:800;line-height:1.1;margin-bottom:14px;color:#FF1493;text-shadow:0 0 20px rgba(255,20,147,.4)}
+.hero h1 span{color:#FF6EC7}
+.hero p{font-size:14px;color:#FF69B4;max-width:460px;margin:0 auto 30px;font-weight:600}
+.courts-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:660px;margin:0 auto 50px}
+.court-card{background:var(--surf);border:1px solid var(--bdr);border-radius:12px;overflow:hidden;cursor:pointer;transition:all .25s}
+.court-card:hover{border-color:#E91E8C;transform:translateY(-3px);box-shadow:0 8px 32px rgba(233,30,140,.2)}
+.court-img{height:130px;background:linear-gradient(135deg,#1e3a8a,#1e40af);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.court-img::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 40px,rgba(255,255,255,.04)40px,rgba(255,255,255,.04)41px),repeating-linear-gradient(0deg,transparent,transparent 40px,rgba(255,255,255,.04)40px,rgba(255,255,255,.04)41px)}
+.cn{position:relative;font-size:80px;opacity:.5;font-weight:900;color:#ffffff;text-shadow:0 0 20px rgba(255,255,255,.3)}
+.cbadge{position:absolute;top:10px;right:10px;background:rgba(233,30,140,.85);border:1px solid #FF69B4;padding:4px 12px;border-radius:6px;font-size:10px;color:#fff;font-weight:700;letter-spacing:1px;backdrop-filter:blur(4px)}
+.cinfo{padding:14px;background:linear-gradient(180deg,transparent,rgba(10,14,45,.6))}
+.cname{font-size:14px;font-weight:700;margin-bottom:3px;color:#fff}
+.cdet{font-size:12px;color:#D4B8E8;font-weight:500}
+.cprice{margin-top:8px;padding-top:8px;border-top:1px solid var(--bdr);font-size:12px;color:#64B5F6;font-weight:700}
+.price-section{background:#1a2060;border:1px solid #2a3a90;border-radius:12px;padding:20px;max-width:660px;margin:0 auto 40px}
+.price-section h3{font-size:13px;color:var(--muted);margin-bottom:14px;letter-spacing:1px;text-transform:uppercase}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pitem{background:#111840;border:1px solid #1e2d7a;border-radius:8px;padding:12px;text-align:center}
+.pitem .pl{font-size:11px;color:#D4B8E8;margin-bottom:4px;font-weight:600}
+.pitem .pt{font-size:11px;color:#C9A8D4;margin-bottom:3px;font-weight:500}
+.pitem .pa{font-size:20px;font-weight:700;color:var(--gold)}
+.pitem .pu{font-size:11px;color:#D4B8E8;font-weight:500}
+/* BOOKING */
+.blay{display:grid;grid-template-columns:1fr;gap:14px;padding:12px 0;width:100%}
+@media(min-width:960px){.blay{grid-template-columns:1fr 300px}} @media(max-width:959px){.blay>div:last-child{order:2}}
+.sec-title{font-size:13px;font-weight:800;color:#FF1493;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.sec-title::after{content:'';flex:1;height:1px;background:var(--bdr)}
+.date-strip{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px;scrollbar-width:thin}
+.dchip{min-width:44px;background:#1a2060;border:1px solid #2a3a90;border-radius:8px;padding:6px 4px;text-align:center;cursor:pointer;transition:all .2s;flex-shrink:0}
+.dchip:hover{border-color:#E91E8C}
+.dchip.sel{background:var(--g);border-color:#E91E8C}
+.dchip .dn{font-size:10px;color:#FF69B4;font-weight:700}
+.dchip.sel .dn,.dchip.sel .dm{color:rgba(255,255,255,.7)}
+.dchip .dd{font-size:15px;font-weight:800;color:#fff}
+.dchip .dm{font-size:10px;color:#FF69B4;font-weight:600}
+.ctabs{display:flex;gap:7px;margin-bottom:18px}
+.ctab{flex:1;background:#1a2060;border:1px solid #2a3a90;border-radius:8px;padding:10px 4px;text-align:center;cursor:pointer;transition:all .2s;font-size:13px;font-family:'Kanit',sans-serif;font-weight:700;color:#93c5fd}
+.ctab:hover{border-color:#E91E8C;color:#FF6EC7}
+.ctab.sel{background:rgba(233,30,140,.2);border-color:#E91E8C;color:#FF6EC7;font-weight:600}
+.infobox{background:rgba(233,30,140,.08);border:1px solid rgba(233,30,140,.25);border-radius:8px;padding:9px 12px;font-size:12px;color:var(--muted);margin-bottom:16px;display:flex;gap:7px}
+.tleg{display:flex;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.tleg-i{display:flex;align-items:center;gap:5px;font-size:13px;color:#FF69B4;font-weight:700}
+.tdot{width:10px;height:10px;border-radius:3px}
+.tgrid-list{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.tslot-row{display:flex;align-items:center;gap:12px;background:#1a2060;border:1px solid #2a3a90;border-radius:10px;padding:13px 16px;cursor:pointer;transition:all .2s;font-family:'Kanit',sans-serif}
+.tslot-row:hover:not(.booked):not(.dis){border-color:#E91E8C;background:#1e2570}
+.tslot-row.sel{background:linear-gradient(135deg,#E91E8C22,#2563eb22);border-color:#E91E8C;border-width:2px}
+.tslot-row.booked{background:rgba(192,57,43,.1);border-color:rgba(192,57,43,.3);cursor:not-allowed;opacity:.6}
+.tslot-row.dis{opacity:.3;cursor:not-allowed}
+.tslot-radio{width:20px;height:20px;border-radius:50%;border:2px solid #2a3a90;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.tslot-row.sel .tslot-radio{border-color:#E91E8C;background:#E91E8C}
+.tslot-row.sel .tslot-radio::after{content:'';width:8px;height:8px;border-radius:50%;background:#fff}
+.tslot-row.booked .tslot-radio{border-color:rgba(192,57,43,.5);background:rgba(192,57,43,.2)}
+.tslot-time{font-size:15px;font-weight:700;color:#fff;flex:1}
+.tslot-row.booked .tslot-time{color:#888}
+.tslot-price{font-size:13px;font-weight:600;color:#FF69B4}
+.tslot-row.booked .tslot-price{color:#666}
+.tslot-tag{font-size:10px;background:rgba(192,57,43,.2);color:#f87171;padding:2px 8px;border-radius:4px;font-weight:600}
+.tslot{background:#1a2060;border:1px solid #2a3a90;border-radius:8px;padding:12px 4px;text-align:center;cursor:pointer;transition:all .15s;font-size:14px;font-family:'Kanit',sans-serif;font-weight:600;color:#fff}
+.tslot:hover:not(.booked):not(.dis){border-color:#E91E8C;color:#FF6EC7}
+.tslot.sel{background:var(--g);border-color:#E91E8C;color:#fff;font-weight:600}
+.tslot.booked{background:rgba(192,57,43,.1);border-color:rgba(192,57,43,.3);color:var(--dim);cursor:not-allowed}
+.tslot.dis{opacity:.3;cursor:not-allowed}
+.ph{font-size:11px;color:#FF69B4;margin-top:2px;font-weight:600}
+.tslot.sel .ph{color:rgba(255,255,255,.6)}
+.navtabs{display:flex;gap:4px;background:#1a2060;border:1px solid #2a3a90;border-radius:10px;padding:4px;width:fit-content;margin:20px 0}
+.ntab{padding:7px 18px;border-radius:7px;cursor:pointer;font-size:13px;font-family:'Kanit',sans-serif;border:none;background:transparent;color:#FF69B4;transition:all .2s;font-weight:600}
+.ntab.active{background:var(--g);color:#fff;font-weight:600}
+.sumpanel{background:#1a2060;border:1px solid #2a3a90;border-radius:12px;padding:16px;height:fit-content;max-width:360px}
+.sumtitle{font-size:14px;font-weight:700;margin-bottom:14px}
+.sumrow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bdr);font-size:13px}
+.sumrow:last-of-type{border-bottom:none}
+.sumrow .lb{color:var(--muted)}
+.sumtotal{background:var(--d3);border:1px solid var(--bdr);border-radius:8px;padding:12px;margin:14px 0;display:flex;justify-content:space-between;align-items:center}
+.sumtotal .lb{font-size:13px;color:var(--muted)}
+.sumtotal .am{font-size:24px;font-weight:700;color:var(--gold)}
+.empty{text-align:center;padding:28px 0;color:var(--dim);font-size:13px}
+.empty .ei{font-size:30px;margin-bottom:7px;opacity:.4}
+.blist{display:flex;flex-direction:column;gap:10px;padding:24px 0}
+.bitem{background:var(--surf);border:1px solid var(--bdr);border-radius:10px;padding:14px;display:flex;align-items:center;gap:14px}
+.bdb{min-width:50px;text-align:center;background:var(--d3);border-radius:8px;padding:7px}
+.bdb .bm{font-size:10px;color:var(--dim)}
+.bdb .bd{font-size:20px;font-weight:700;line-height:1}
+.binfo{flex:1}
+.binfo .bc{font-size:13px;font-weight:600}
+.binfo .bt{font-size:12px;color:var(--muted);margin-top:2px}
+.bstat{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.sc{background:rgba(233,30,140,.2);border:1px solid #E91E8C;color:#FF6EC7}
+.sp{background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.4);color:#FCD34D}
+.bamt{font-size:13px;font-weight:700;color:var(--gold);min-width:66px;text-align:right}
+.divider{height:1px;background:var(--bdr);margin:14px 0}
+.btn-full{width:100%;padding:12px;border-radius:8px;font-family:'Kanit',sans-serif;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all .2s}
+.btn-g{background:linear-gradient(135deg,#E91E8C,#C2185B);color:#fff}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--golL));color:#0a0f0c}
+.btn-g:hover,.btn-gold:hover{opacity:.9}
+/* MODALS */
+.overlay{display:none;position:fixed;top:0;left:0;width:100vw;height:100%;background:rgba(0,0,0,.9);z-index:200;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.overlay.open{display:flex;align-items:flex-start;justify-content:center;padding:16px;padding-top:260px;box-sizing:border-box}
+.modal{background:#111435;border:none;border-radius:16px;padding:20px 16px 30px;width:100%;max-width:480px;box-sizing:border-box;margin:0;position:relative}
+.mcl{position:absolute;top:12px;right:12px;background:#E91E8C;border:none;color:#fff;width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;z-index:10;font-weight:700}
+.modal h2{font-size:18px;margin-bottom:5px}
+.modal .sub{font-size:13px;color:var(--muted);margin-bottom:20px}
+/* AUTH */
+.auth-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;z-index:200;background:linear-gradient(135deg,rgba(233,30,140,.7),rgba(41,121,255,.6),rgba(233,30,140,.5));backdrop-filter:blur(16px);overflow-y:auto}
+.auth-overlay.open{display:flex;align-items:flex-start;justify-content:center;padding:20px 16px}
+.auth-card{position:relative;width:100%;max-width:400px;border-radius:22px;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,.6);margin:0 auto;box-sizing:border-box}
+.auth-ban{background:linear-gradient(135deg,#E91E8C,#2979FF,#E91E8C);padding:26px 28px 22px;position:relative;overflow:hidden}
+.auth-ban.rev{background:linear-gradient(135deg,#2979FF,#E91E8C,#FF6EC7)}
+.auth-ban::before{content:'🎾';position:absolute;right:-8px;top:-8px;font-size:88px;opacity:.1;transform:rotate(20deg)}
+.auth-ban .ctag{font-size:10px;font-weight:700;letter-spacing:3px;color:rgba(255,255,255,.7);text-transform:uppercase;margin-bottom:5px}
+.auth-ban h2{font-size:22px;font-weight:800;color:#fff;margin:0}
+.auth-ban .asub{font-size:13px;color:rgba(255,255,255,.8);margin-top:3px}
+.bbl{position:absolute;border-radius:50%;background:rgba(255,255,255,.1)}
+.b1{width:70px;height:70px;bottom:-25px;left:18px}
+.b2{width:44px;height:44px;bottom:8px;left:74px;background:rgba(255,255,255,.07)}
+.acl{position:absolute;top:12px;right:14px;background:rgba(255,255,255,.2);border:none;color:#fff;width:26px;height:26px;border-radius:7px;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;z-index:2}
+.abody{background:#fff;padding:24px 28px 22px}
+.adots{display:flex;justify-content:center;gap:6px;margin-bottom:18px}
+.adots span{width:8px;height:8px;border-radius:50%}
+.d1{background:#E91E8C}.d2{background:#2979FF}.d3{background:#FF6EC7}
+.afg{margin-bottom:14px}
+.afg label{display:block;font-size:11px;font-weight:700;color:#6B7280;margin-bottom:5px;letter-spacing:.5px;text-transform:uppercase}
+.afg input{width:100%;border:2px solid #E5E7EB;color:#111;padding:10px 13px;border-radius:9px;font-family:'Kanit',sans-serif;font-size:14px;transition:all .2s;outline:none;background:#F9FAFB}
+.afg input:focus{border-color:#FF6EC7;background:#fff}
+.afg input::placeholder{color:#9CA3AF}
+.btn-auth{width:100%;padding:12px;border-radius:11px;border:none;font-family:'Kanit',sans-serif;font-size:14px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#E91E8C,#2979FF,#E91E8C);color:#fff;margin-top:4px}
+.btn-auth.rev{background:linear-gradient(135deg,#2979FF,#E91E8C,#FF6EC7)}
+.asw{text-align:center;margin-top:14px;font-size:13px;color:#6B7280}
+.asw a{font-weight:700;cursor:pointer;background:linear-gradient(90deg,#E91E8C,#2979FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+/* PAYMENT */
+.qrbox{background:#fff;border-radius:12px;padding:18px;margin:14px auto;display:inline-block}
+.amdis{background:var(--d3);border:1px solid var(--gold);border-radius:10px;padding:12px;margin:14px 0;text-align:center}
+.amdis .al{font-size:12px;color:var(--muted);margin-bottom:3px}
+.amdis .av{font-size:30px;font-weight:700;color:var(--gold)}
+.steps{display:flex;flex-direction:column;gap:7px;margin:14px 0}
+.step{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--muted)}
+.sn{min-width:19px;height:19px;background:var(--g);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0}
+/* SLIP */
+.slip-sec{margin-top:16px;border-top:1px solid var(--bdr);padding-top:16px}
+.slip-lbl{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.slip-req{color:#F87171;font-size:11px}
+.slip-drop{border:2px dashed var(--bdr);border-radius:10px;padding:12px 10px;text-align:center;cursor:pointer;transition:all .25s;background:var(--d3);position:relative}
+.slip-drop:hover{border-color:#E91E8C;background:rgba(41,121,255,.07)}
+.slip-drop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.slip-drop .di{font-size:28px;margin-bottom:7px}
+.slip-drop .dt{font-size:13px;color:var(--muted)}
+.slip-drop .ds{font-size:11px;color:var(--dim);margin-top:3px}
+.slip-prev{position:relative;margin-top:10px;display:none}
+.slip-prev img{width:100%;max-height:200px;object-fit:contain;border-radius:8px;border:1px solid #E91E8C;background:#000}
+.slip-prev .sn2{font-size:11px;color:#FF6EC7;margin-top:5px;text-align:center}
+.slip-rm{position:absolute;top:6px;right:6px;background:rgba(192,57,43,.85);border:none;color:#fff;width:22px;height:22px;border-radius:6px;cursor:pointer;font-size:12px}
+.slip-ok{background:rgba(233,30,140,.15);border:1px solid #E91E8C;border-radius:8px;padding:8px 12px;font-size:12px;color:#FF6EC7;display:none;align-items:center;gap:7px;margin-top:8px}
+.slip-ok.show{display:flex}
+.btn-pay{width:100%;padding:13px;border-radius:8px;border:none;font-family:'Kanit',sans-serif;font-size:14px;font-weight:700;cursor:not-allowed;margin-top:14px;background:rgba(100,100,100,.3);color:#777}
+.btn-pay.ready{background:linear-gradient(135deg,#E91E8C,#C2185B);color:#fff;cursor:pointer}
+/* SUCCESS */
+.succ-ic{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#E91E8C,#2979FF);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 18px}
+.bref{background:var(--d3);border:1px dashed var(--bdr);border-radius:8px;padding:12px;margin:14px 0;font-family:monospace;font-size:20px;letter-spacing:4px;color:var(--gold);font-weight:700}
+/* SLIP FULL */
+.slov{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.9);z-index:600;overflow:auto}
+.slov.open{display:flex;align-items:center;justify-content:center;padding:16px}
+.slov img{max-width:100%;max-height:85vh;border-radius:10px;object-fit:contain}
+.slov button{position:absolute;top:18px;right:22px;background:rgba(255,255,255,.15);border:none;color:#fff;width:36px;height:36px;border-radius:8px;cursor:pointer;font-size:20px}
+/* ADMIN */
+.adm-lo-ov{display:none;position:fixed;top:0;left:0;width:100%;height:100%;z-index:400;background:rgba(2,6,23,.97);overflow-y:auto}
+.adm-lo-ov.open{display:flex;align-items:center;justify-content:center;padding:20px 16px}
+.adm-lo-card{width:100%;max-width:360px;background:#0F172A;border:1px solid #1E293B;border-radius:16px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.9);margin:0 auto;box-sizing:border-box}
+.adm-lo-top{background:linear-gradient(135deg,#1E293B,#0F172A);padding:28px;text-align:center;border-bottom:1px solid #1E293B}
+.adm-sh{width:54px;height:54px;background:linear-gradient(135deg,#2979FF,#E91E8C);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 12px;box-shadow:0 8px 24px rgba(59,130,246,.4)}
+.adm-lo-top h3{font-size:17px;font-weight:700;color:#F1F5F9;margin-bottom:3px}
+.adm-lo-top p{font-size:12px;color:#64748B}
+.adm-lo-body{padding:22px}
+.adm-fg{margin-bottom:13px}
+.adm-fg label{display:block;font-size:11px;font-weight:600;color:#64748B;margin-bottom:5px;letter-spacing:1px;text-transform:uppercase}
+.adm-fg input{width:100%;background:#1E293B;border:1px solid #334155;color:#F1F5F9;padding:10px 13px;border-radius:8px;font-family:'Kanit',sans-serif;font-size:13px;outline:none}
+.adm-fg input:focus{border-color:#3B82F6}
+.adm-fg input::placeholder{color:#475569}
+.btn-adm-lo{width:100%;padding:12px;border-radius:8px;border:none;background:linear-gradient(135deg,#2979FF,#E91E8C);color:#fff;font-family:'Kanit',sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-top:3px}
+.adm-hint{font-size:11px;color:#475569;text-align:center;margin-top:10px}
+.adm-err{font-size:12px;color:#F87171;text-align:center;margin-top:8px;display:none}
+#adminPage{background:#080E1C;min-height:100vh}
+.adm-hd{background:#0F172A;border-bottom:1px solid #1E293B;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:58px;position:sticky;top:0;z-index:50;gap:8px;flex-wrap:wrap}
+.adm-logo{display:flex;align-items:center;gap:9px}
+.alic{width:30px;height:30px;background:linear-gradient(135deg,#2979FF,#E91E8C);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.altx{font-size:14px;font-weight:700;color:#F1F5F9}
+.albg{background:linear-gradient(90deg,#2979FF,#E91E8C);padding:2px 8px;border-radius:4px;font-size:9px;font-weight:700;color:#fff;letter-spacing:1px}
+.adm-nav{display:flex;gap:3px}
+.anb{padding:5px 12px;border-radius:6px;border:none;font-family:'Kanit',sans-serif;font-size:12px;cursor:pointer;background:transparent;color:#64748B;transition:all .2s}
+.anb:hover{color:#F1F5F9;background:#1E293B}
+.anb.active{background:linear-gradient(135deg,#2979FF,#E91E8C);color:#fff;font-weight:600}
+.adm-out{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#F87171;padding:5px 14px;border-radius:6px;font-family:'Kanit',sans-serif;font-size:12px;cursor:pointer}
+.adm-bk{background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.35);color:#34D399;padding:5px 12px;border-radius:6px;font-family:'Kanit',sans-serif;font-size:12px;cursor:pointer}
+.adm-body{padding:20px;max-width:1200px;margin:0 auto}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+@media(max-width:680px){.sgrid{grid-template-columns:repeat(2,1fr)}}
+.scard{background:#0F172A;border:1px solid #1E293B;border-radius:12px;padding:16px;position:relative;overflow:hidden}
+.scard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.scard.bl::before{background:linear-gradient(90deg,#2979FF,#64B5F6)}
+.scard.pu::before{background:linear-gradient(90deg,#E91E8C,#FF6EC7)}
+.scard.gn::before{background:linear-gradient(90deg,#00BCD4,#4DD0E1)}
+.scard.or::before{background:linear-gradient(90deg,#F97316,#FB923C)}
+.scard.am::before{background:linear-gradient(90deg,#F59E0B,#FCD34D)}
+.sic{font-size:20px;margin-bottom:9px}
+.slb{font-size:10px;color:#64748B;margin-bottom:3px;text-transform:uppercase;letter-spacing:1px}
+.sval{font-size:24px;font-weight:800;color:#F1F5F9}
+.ssub{font-size:11px;color:#475569;margin-top:1px}
+.rev-bar{background:#0F172A;border:1px solid #1E293B;border-radius:12px;padding:18px;margin-bottom:20px}
+.rtl{font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+.rrow{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.rlb{width:78px;font-size:12px;color:#64748B}
+.rtr{flex:1;height:9px;background:#1E293B;border-radius:5px;overflow:hidden}
+.rfill{height:100%;border-radius:5px;transition:width .8s}
+.ram{width:95px;text-align:right;font-size:13px;font-weight:700;color:#FBBF24}
+.adm-sec{margin-bottom:20px}
+.adm-stl{font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.atbl{background:#0F172A;border:1px solid #1E293B;border-radius:12px;overflow:hidden;overflow-x:auto}
+.atbl table{width:100%;border-collapse:collapse;min-width:560px}
+.atbl thead th{padding:11px 14px;text-align:left;font-size:10px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:1px;background:#080E1C;border-bottom:1px solid #1E293B}
+.atbl tbody tr{border-bottom:1px solid #1E293B;transition:background .15s}
+.atbl tbody tr:last-child{border-bottom:none}
+.atbl tbody tr:hover{background:#1E293B}
+.atbl tbody td{padding:11px 14px;font-size:13px;color:#CBD5E1;vertical-align:middle}
+.bc{font-weight:700;color:#F1F5F9}
+.bca{background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.25);color:#60A5FA;padding:3px 9px;border-radius:5px;font-size:11px;font-weight:700}
+.bcb{background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.25);color:#A78BFA;padding:3px 9px;border-radius:5px;font-size:11px;font-weight:700}
+.bcon{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);color:#34D399;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.bpen{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);color:#FCD34D;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.amc{color:#FBBF24;font-weight:700}
+.ea{text-align:center;padding:36px;color:#334155;font-size:13px}
+.fbar{display:flex;gap:9px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.fbar input,.fbar select{background:#0F172A;border:1px solid #1E293B;color:#CBD5E1;padding:7px 11px;border-radius:7px;font-family:'Kanit',sans-serif;font-size:13px;outline:none}
+.fbar select option{background:#0F172A}
+.fbar input{flex:1;min-width:160px}
+.mbg{background:#1E293B;border:1px solid #334155;padding:2px 9px;border-radius:20px;font-size:11px;color:#94A3B8}
+.csch{background:#0F172A;border:1px solid #1E293B;border-radius:12px;overflow-x:auto}
+.schg{display:grid;min-width:680px;grid-template-columns:90px repeat(12,1fr);gap:3px;padding:14px}
+.shd{font-size:10px;color:#475569;text-align:center;padding:5px 1px;font-weight:700}
+.slbl{font-size:12px;font-weight:700;color:#94A3B8;display:flex;align-items:center;padding:3px 6px}
+.sfree{height:44px;border-radius:5px;background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.14);color:#34D399;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600}
+.stkn{height:44px;border-radius:5px;background:rgba(239,68,68,.11);border:1px solid rgba(239,68,68,.22);color:#F87171;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;cursor:pointer;text-align:center;padding:2px}
+.spnd{height:44px;border-radius:5px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);color:#FCD34D;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;text-align:center;padding:2px}
+.slip-th{width:36px;height:36px;border-radius:4px;object-fit:cover;border:1px solid #334155;cursor:pointer}
+.btn-apv{background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.35);color:#34D399;padding:4px 10px;border-radius:6px;font-family:'Kanit',sans-serif;font-size:11px;cursor:pointer;font-weight:600}
+/* FORGOT */
+.fstep{display:none}.fstep.active{display:block}
+.fp-ok{background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;padding:10px 13px;font-size:12px;color:#166534;margin-bottom:14px}
+.fp-er{background:#FEF2F2;border:1px solid #FECACA;border-radius:8px;padding:10px 13px;font-size:12px;color:#991B1B;margin-bottom:14px;display:none}
+/* NOTIF */
+.notif{position:fixed;bottom:20px;right:20px;background:var(--surf);border:1px solid #E91E8C;border-radius:10px;padding:12px 18px;z-index:999;font-size:13px;display:none;align-items:center;gap:9px;box-shadow:0 8px 32px rgba(0,0,0,.4);max-width:300px}
+.notif.show{display:flex}
+.notif.err{border-color:var(--red)}
+.con{max-width:1100px;margin:0 auto;padding:0 10px}
+</style>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, onSnapshot, query, orderBy, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCh42K1EMXBrbn1aUPRffJH4Fczh_V0HDI",
+  authDomain: "vector369.firebaseapp.com",
+  projectId: "vector369",
+  storageBucket: "vector369.firebasestorage.app",
+  messagingSenderId: "135918500813",
+  appId: "1:135918500813:web:63927a0affdcff86eae284"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window._db = db;
+window._fs = { collection, addDoc, getDocs, doc, updateDoc, onSnapshot, query, orderBy, where };
+window.dispatchEvent(new Event('fb-ready'));
+</script>
+</head>
+<body>
+<header>
+  <div class="hi">
+    <div class="logo">
+      <div class="logo-ic">🎾</div>
+      <div class="logo-tx"><div class="mn">Vector168</div><div class="sb">Tennis Club</div></div>
+    </div>
+    <div class="ha" id="ha">
+      <button class="btn-adm" onclick="openAdmLogin()">🛡️ Admin</button>
+      <button class="btn-o" onclick="openA('loginMod')">เข้าสู่ระบบ</button>
+      <button class="btn-p" onclick="openA('regMod')">สมัครสมาชิก</button>
+    </div>
+  </div>
+</header>
+
+<!-- HOME -->
+<div class="page active z" id="homePage">
+  <div class="con">
+    <div class="hero" style="padding:40px 16px 30px">
+      <div class="hero-tag">🎾 Vector168 Tennis Club · Indoor AC</div>
+      <h1 style="font-size:clamp(24px,5vw,42px)">จองคอร์ดเทนนิส<br><span>ติดแอร์ ออนไลน์</span></h1>
+      <p style="margin-bottom:24px">2 คอร์ดคุณภาพพรีเมียม ระบบปรับอากาศตลอด เปิดทุกวัน 10:00–22:00 น.</p>
+
+      <!-- ข้อมูลสำคัญ - ซ่อนหลัง login -->
+      <div id="infoBox" style="background:#1a2060;border:1px solid #2a3a90;border-radius:16px;padding:20px;max-width:500px;margin:0 auto 20px;text-align:left">
+        <div style="font-size:14px;font-weight:700;color:#FF69B4;margin-bottom:14px;text-align:center">📋 กรุณาเลือกวันและเวลาที่ต้องการใช้บริการ</div>
+
+        <div style="margin-bottom:12px">
+          <div style="font-size:13px;font-weight:700;color:#93c5fd;margin-bottom:6px">🗓️ วันธรรมดา (จันทร์–ศุกร์)</div>
+          <div style="font-size:13px;color:#fff;padding-left:12px;line-height:1.8">
+            • เวลา 10:00–16:00 → <span style="color:#FF69B4;font-weight:700">350 บาท/ชม.</span><br>
+            • เวลา 16:00–22:00 → <span style="color:#FF69B4;font-weight:700">450 บาท/ชม.</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom:16px">
+          <div style="font-size:13px;font-weight:700;color:#93c5fd;margin-bottom:6px">🗓️ วันหยุดสุดสัปดาห์ (เสาร์–อาทิตย์)</div>
+          <div style="font-size:13px;color:#fff;padding-left:12px">
+            • เวลา 10:00–22:00 → <span style="color:#FF69B4;font-weight:700">450 บาท/ชม.</span>
+          </div>
+        </div>
+
+        <div style="border-top:1px solid #2a3a90;padding-top:12px;margin-bottom:12px">
+          <div style="font-size:13px;font-weight:700;color:#93c5fd;margin-bottom:6px">💳 ชำระเงินเพื่อยืนยันการจอง</div>
+          <div style="font-size:13px;color:#fff;padding-left:12px;line-height:1.8">
+            พร้อมเพย์ <span style="color:#FF69B4;font-weight:700">094-364-5323</span><br>
+            ชื่อ น.ส.เพียงวารุณ อัศวอารีย์
+          </div>
+        </div>
+
+        <div style="border-top:1px solid #2a3a90;padding-top:12px;margin-bottom:10px">
+          <div style="font-size:13px;color:#fff">
+            📱 แอด Line Official : <span style="color:#FF69B4;font-weight:700">@vector168</span>
+          </div>
+        </div>
+
+        <div style="background:rgba(233,30,140,.1);border:1px solid rgba(233,30,140,.3);border-radius:8px;padding:8px 12px">
+          <div style="font-size:12px;color:#FF69B4;font-weight:600">⚠️ ทางเราขอสงวนสิทธิ์ไม่คืนเงินทุกกรณี</div>
+        </div>
+      </div>
+    </div>
+    <!-- แสดงหลัง login เท่านั้น -->
+    <div id="courtsSection" style="display:none">
+      <div class="courts-grid">
+        <div class="court-card" onclick="goBook(1)">
+          <div class="court-img"><div class="cn">1</div><div class="cbadge">INDOOR AC</div></div>
+          <div class="cinfo"><div class="cname">🎾 คอร์ด A</div><div class="cdet">❄️ ติดแอร์ · พื้นฮาร์ดคอร์ด</div><div class="cprice">เริ่มต้น 350 บาท/ชม.</div></div>
+        </div>
+        <div class="court-card" onclick="goBook(2)">
+          <div class="court-img"><div class="cn">2</div><div class="cbadge">INDOOR AC</div></div>
+          <div class="cinfo"><div class="cname">🎾 คอร์ด B</div><div class="cdet">❄️ ติดแอร์ · พื้นฮาร์ดคอร์ด</div><div class="cprice">เริ่มต้น 350 บาท/ชม.</div></div>
+        </div>
+      </div>
+      <!-- กล่องราคาแพ็คเกจ -->
+      <div style="margin-top:20px;max-width:500px;margin-left:auto;margin-right:auto">
+        <div style="font-size:14px;font-weight:800;color:#FF69B4;text-align:center;margin-bottom:12px">🎯 แพ็คเกจประหยัด</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+
+          <!-- OFF PEAK -->
+          <div style="background:#1a2060;border:2px solid #2563eb;border-radius:14px;padding:16px;text-align:center">
+            <div style="background:linear-gradient(135deg,#2563eb,#1d4ed8);border-radius:6px;padding:4px 10px;font-size:10px;font-weight:700;color:#fff;margin-bottom:10px;display:inline-block">OFF PEAK</div>
+            <div style="font-size:24px;font-weight:900;color:#60a5fa">3,500฿</div>
+            <div style="font-size:12px;color:#93c5fd;margin:4px 0 8px">12 ชั่วโมง</div>
+            <div style="font-size:10px;color:#fff;background:rgba(37,99,235,.2);border-radius:6px;padding:5px;margin-bottom:10px;line-height:1.5">จ–ศ 10:00–16:00</div>
+            <div style="font-size:10px;color:#60a5fa;margin-bottom:10px">≈ 291฿/ชม.</div>
+            <button onclick="showPg('pkgPage');swPkgTab('buy')" style="width:100%;background:linear-gradient(135deg,#2563eb,#1d4ed8);border:none;color:#fff;padding:9px;border-radius:8px;font-family:Kanit,sans-serif;font-size:12px;font-weight:700;cursor:pointer">ซื้อเลย</button>
+          </div>
+
+          <!-- PEAK -->
+          <div style="background:#1a2060;border:2px solid #E91E8C;border-radius:14px;padding:16px;text-align:center;position:relative">
+            <div style="position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#E91E8C,#be185d);border-radius:20px;padding:2px 10px;font-size:9px;font-weight:700;color:#fff;white-space:nowrap">แนะนำ</div>
+            <div style="background:linear-gradient(135deg,#E91E8C,#be185d);border-radius:6px;padding:4px 10px;font-size:10px;font-weight:700;color:#fff;margin-bottom:10px;display:inline-block">PEAK</div>
+            <div style="font-size:24px;font-weight:900;color:#FF69B4">4,500฿</div>
+            <div style="font-size:12px;color:#93c5fd;margin:4px 0 8px">12 ชั่วโมง</div>
+            <div style="font-size:10px;color:#fff;background:rgba(233,30,140,.15);border-radius:6px;padding:5px;margin-bottom:10px;line-height:1.5">จ–ศ 16-22<br>ส–อา ทั้งวัน</div>
+            <div style="font-size:10px;color:#FF69B4;margin-bottom:10px">≈ 375฿/ชม.</div>
+            <button onclick="showPg('pkgPage');swPkgTab('buy')" style="width:100%;background:linear-gradient(135deg,#E91E8C,#be185d);border:none;color:#fff;padding:9px;border-radius:8px;font-family:Kanit,sans-serif;font-size:12px;font-weight:700;cursor:pointer">ซื้อเลย</button>
+          </div>
+        </div>
+
+        <!-- ปุ่มดูแพ็คเกจของฉัน -->
+        <div style="text-align:center">
+          <button onclick="showPg('pkgPage');swPkgTab('my')" style="background:transparent;border:1px solid #2563eb;color:#60a5fa;padding:10px 24px;border-radius:10px;font-family:Kanit,sans-serif;font-size:13px;font-weight:600;cursor:pointer">📦 แพ็คเกจของฉัน</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- แสดงก่อน login เท่านั้น -->
+    <div id="loginPrompt" style="text-align:center;padding:20px 0 30px">
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button onclick="document.getElementById('loginMod').classList.add('open')" style="background:linear-gradient(135deg,#E91E8C,#2563eb);border:none;color:#fff;padding:14px 32px;border-radius:12px;font-family:Kanit,sans-serif;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 20px rgba(233,30,140,.4)">เข้าสู่ระบบเพื่อจองคอร์ด →</button>
+        <button onclick="document.getElementById('regMod').classList.add('open')" style="background:transparent;border:2px solid #E91E8C;color:#FF69B4;padding:14px 24px;border-radius:12px;font-family:Kanit,sans-serif;font-size:15px;font-weight:700;cursor:pointer">สมัครสมาชิกฟรี</button>
+      </div>
+    </div>
+    <div class="price-section" style="display:none">
+      <h3>อัตราค่าใช้บริการ</h3>
+      <div class="pgrid">
+        <div class="pitem"><div class="pl">จันทร์–ศุกร์</div><div class="pt">10:00–16:00</div><div class="pa">400</div><div class="pu">บาท/ชม.</div></div>
+        <div class="pitem"><div class="pl">จันทร์–ศุกร์</div><div class="pt">16:00–22:00</div><div class="pa">500</div><div class="pu">บาท/ชม.</div></div>
+        <div class="pitem"><div class="pl">เสาร์–อาทิตย์</div><div class="pt">ทั้งวัน</div><div class="pa">500</div><div class="pu">บาท/ชม.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING -->
+<div class="page z" id="bookPage">
+  <div class="con">
+    <div style="padding-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <button class="btn-o" onclick="showPg('homePage')" style="font-size:12px;padding:5px 13px">← กลับ</button>
+      <div class="navtabs">
+        <button class="ntab active" onclick="swTab('book')">📅 จองคอร์ด</button>
+        <button class="ntab" onclick="swTab('myb')">📋 การจองของฉัน</button>
+      </div>
+    </div>
+    <div id="bookTab">
+      <div class="blay">
+        <div>
+          <div class="sec-title">เลือกคอร์ด</div>
+          <div class="ctabs">
+            <div class="ctab sel" id="ct1" onclick="selCourt(1)">🎾 คอร์ด A</div>
+            <div class="ctab" id="ct2" onclick="selCourt(2)">🎾 คอร์ด B</div>
+          </div>
+          <div class="sec-title">เลือกวันที่</div>
+          <div class="date-strip" id="dateStrip"></div>
+          <div class="infobox"><span>ℹ️</span><span>คลิกเลือกช่วงเวลาที่ต้องการได้เลย — เลือกได้หลายชั่วโมงพร้อมกัน (ต้องต่อเนื่องกัน)</span></div>
+          <div class="sec-title">เลือกเวลา</div>
+          <div class="tleg">
+            <div class="tleg-i"><div class="tdot" style="background:var(--g)"></div>ว่าง</div>
+            <div class="tleg-i"><div class="tdot" style="background:rgba(192,57,43,.5)"></div>ถูกจองแล้ว</div>
+          </div>
+          <div id="timeGrid"></div>
+        </div>
+        <div>
+          <div class="sumpanel">
+            <div class="sumtitle">📋 สรุปการจอง</div>
+            <div id="sumContent"><div class="empty"><div class="ei">🎾</div><div>คลิกเลือกช่วงเวลาที่ต้องการ</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="mybTab" style="display:none"><div class="blist" id="bList"></div></div>
+  </div>
+</div>
+
+
+<!-- PACKAGE PAGE -->
+<div class="page z" id="pkgPage">
+  <div class="con">
+    <div style="padding-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <button class="btn-o" onclick="showPg('homePage')" style="font-size:12px;padding:5px 13px">← กลับ</button>
+      <div class="navtabs">
+        <button class="ntab active" onclick="swPkgTab('buy')">🛒 ซื้อแพ็คเกจ</button>
+        <button class="ntab" onclick="swPkgTab('my')">📦 แพ็คเกจของฉัน</button>
+      </div>
+    </div>
+
+    <!-- BUY TAB -->
+    <div id="pkgBuyTab" style="padding:16px 0">
+      <div style="font-size:18px;font-weight:800;color:#FF69B4;margin-bottom:6px">🎾 แพ็คเกจเล่นเทนนิส</div>
+      <div style="font-size:13px;color:#93c5fd;margin-bottom:20px">ประหยัดกว่าจ่ายรายครั้ง · ใช้ได้ถึงวันหมดอายุ</div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:600px">
+
+        <!-- OFF PEAK -->
+        <div style="background:#1a2060;border:2px solid #2563eb;border-radius:16px;padding:20px;text-align:center">
+          <div style="background:linear-gradient(135deg,#2563eb,#1d4ed8);border-radius:8px;padding:6px 12px;font-size:11px;font-weight:700;color:#fff;margin-bottom:12px;display:inline-block">OFF PEAK</div>
+          <div style="font-size:28px;font-weight:900;color:#60a5fa;margin-bottom:4px">3,500฿</div>
+          <div style="font-size:13px;color:#93c5fd;margin-bottom:12px">12 ชั่วโมง</div>
+          <div style="font-size:11px;color:#fff;background:rgba(37,99,235,.2);border-radius:6px;padding:6px 8px;margin-bottom:14px;line-height:1.6">
+            จ–ศ เวลา 10:00–16:00<br>เท่านั้น
+          </div>
+          <div style="font-size:12px;color:#93c5fd;margin-bottom:14px">≈ 291฿/ชม. (ปกติ 350฿)</div>
+          <button onclick="buyPkg('offpeak')" style="width:100%;background:linear-gradient(135deg,#2563eb,#1d4ed8);border:none;color:#fff;padding:11px;border-radius:8px;font-family:Kanit,sans-serif;font-size:13px;font-weight:700;cursor:pointer">ซื้อแพ็คเกจนี้</button>
+        </div>
+
+        <!-- PEAK -->
+        <div style="background:#1a2060;border:2px solid #E91E8C;border-radius:16px;padding:20px;text-align:center;position:relative">
+          <div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#E91E8C,#be185d);border-radius:20px;padding:3px 12px;font-size:10px;font-weight:700;color:#fff">แนะนำ</div>
+          <div style="background:linear-gradient(135deg,#E91E8C,#be185d);border-radius:8px;padding:6px 12px;font-size:11px;font-weight:700;color:#fff;margin-bottom:12px;display:inline-block">PEAK</div>
+          <div style="font-size:28px;font-weight:900;color:#FF69B4;margin-bottom:4px">4,500฿</div>
+          <div style="font-size:13px;color:#93c5fd;margin-bottom:12px">12 ชั่วโมง</div>
+          <div style="font-size:11px;color:#fff;background:rgba(233,30,140,.15);border-radius:6px;padding:6px 8px;margin-bottom:14px;line-height:1.6">
+            จ–ศ 16:00–22:00<br>ส–อา ทั้งวัน
+          </div>
+          <div style="font-size:12px;color:#93c5fd;margin-bottom:14px">≈ 375฿/ชม. (ปกติ 450฿)</div>
+          <button onclick="buyPkg('peak')" style="width:100%;background:linear-gradient(135deg,#E91E8C,#be185d);border:none;color:#fff;padding:11px;border-radius:8px;font-family:Kanit,sans-serif;font-size:13px;font-weight:700;cursor:pointer">ซื้อแพ็คเกจนี้</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MY PACKAGES TAB -->
+    <div id="pkgMyTab" style="display:none;padding:16px 0">
+      <div id="myPkgList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PACKAGE PAYMENT MODAL -->
+<div class="overlay" id="pkgPayMod">
+  <div class="modal" style="text-align:center">
+    <button class="mcl" onclick="closeA('pkgPayMod')">✕</button>
+    <h2 style="color:#FF69B4">ซื้อแพ็คเกจ</h2>
+    <div class="sub" id="pkgPaySub">รายละเอียดแพ็คเกจ</div>
+    <div class="amdis">
+      <div class="al">ยอดที่ต้องชำระ</div>
+      <div class="av"><span id="pkgPayAmt">0</span> บาท</div>
+    </div>
+    <div class="qrbox"><img id="pkgQrImg" src="" style="width:200px;height:200px;border-radius:4px"><div style="font-size:11px;color:#999;margin-top:6px">PromptPay · 094-364-5323</div></div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div>สแกน QR โอนเงิน</div>
+      <div class="step"><div class="sn">2</div>บันทึกสลิป</div>
+      <div class="step"><div class="sn">3</div>แนบสลิปแล้วกดยืนยัน</div>
+    </div>
+    <div class="slip-sec">
+      <div class="slip-lbl">📎 แนบสลิป <span class="slip-req">* จำเป็น</span></div>
+      <div class="slip-drop" id="pkgSlipDrop" ondragover="slipDrag(event,true)" ondragleave="slipDrag(event,false)" ondrop="pkgSlipDropF(event)">
+        <input type="file" id="pkgSlipFile" accept="image/*" onchange="pkgSlipChange(this)">
+        <div class="di">🖼️</div><div class="dt">คลิกหรือลากสลิปมาวาง</div>
+      </div>
+      <div class="slip-prev" id="pkgSlipPrev">
+        <img id="pkgSlipImg" src="" alt="สลิป">
+        <button class="slip-rm" onclick="rmPkgSlip()">✕</button>
+      </div>
+      <div class="slip-ok" id="pkgSlipOk">✅ แนบสลิปเรียบร้อย</div>
+    </div>
+    <button class="btn-pay" id="pkgBtnPay" onclick="confirmPkgPay()">📎 กรุณาแนบสลิปก่อนยืนยัน</button>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div class="page" id="adminPage">
+  <div class="adm-hd">
+    <div class="adm-logo"><div class="alic">🛡️</div><div class="altx">Vector168</div><div class="albg">ADMIN</div></div>
+    <div class="adm-nav">
+      <button class="anb active" id="at-ov" onclick="admTab('ov')">📊 ภาพรวม</button>
+      <button class="anb" id="at-bk" onclick="admTab('bk')">📋 การจอง</button>
+      <button class="anb" id="at-sl" onclick="admTab('sl')">🧾 สลิป</button>
+      <button class="anb" id="at-sc" onclick="admTab('sc')">🗓️ ตาราง</button>
+      <button class="anb" id="at-mb" onclick="admTab('mb')">👥 สมาชิก</button>
+      <button class="anb" id="at-pk" onclick="admTab('pk')">📦 แพ็คเกจ</button>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="adm-bk" onclick="exportSheets()">📊 Backup→Sheets</button>
+      <button class="adm-out" onclick="admLogout()">ออกจากระบบ</button>
+    </div>
+  </div>
+  <div class="adm-body">
+    <div id="adm-ov">
+      <div class="sgrid" id="statGrid"></div>
+      <div class="rev-bar"><div class="rtl">รายรับแต่ละคอร์ด</div><div id="revChart"></div></div>
+      <div class="adm-sec"><div class="adm-stl">การจองล่าสุด</div>
+        <div class="atbl"><table><thead><tr><th>Ref</th><th>ชื่อ</th><th>คอร์ด</th><th>วันที่</th><th>เวลา</th><th>ยอด</th><th>สถานะ</th></tr></thead><tbody id="recTbl"></tbody></table></div>
+      </div>
+    </div>
+    <div id="adm-bk" style="display:none">
+      <div class="fbar">
+        <input type="text" id="srch" placeholder="🔍 ค้นหา Ref, ชื่อ..." oninput="renderBkTbl()">
+        <select id="fcourt" onchange="renderBkTbl()"><option value="">ทุกคอร์ด</option><option value="1">คอร์ด A</option><option value="2">คอร์ด B</option></select>
+        <select id="fstat" onchange="renderBkTbl()"><option value="">ทุกสถานะ</option><option value="pending">รอตรวจ</option><option value="confirmed">ยืนยัน</option></select>
+      </div>
+      <div class="atbl"><table><thead><tr><th>Ref</th><th>ชื่อ</th><th>คอร์ด</th><th>วันที่</th><th>เวลา</th><th>ยอด</th><th>สลิป</th><th>สถานะ</th><th>อนุมัติ</th></tr></thead><tbody id="bkTbl"></tbody></table></div>
+    </div>
+    <div id="adm-sl" style="display:none">
+      <div class="adm-stl">🧾 สลิปรออนุมัติ <span class="mbg" id="pendCnt">0</span></div>
+      <div id="slipCards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px"></div>
+    </div>
+    <div id="adm-sc" style="display:none">
+      <div class="fbar"><label style="color:#64748B;font-size:13px;align-self:center">วันที่:</label><input type="date" id="scDate" style="width:auto" onchange="renderSch()"></div>
+      <div class="csch"><div class="schg" id="schGrid"></div></div>
+    </div>
+    <div id="adm-pk" style="display:none">
+      <div class="adm-stl">📦 แพ็คเกจทั้งหมด <span class="mbg" id="pkgPendCnt">0</span></div>
+      <div id="pkgAdmCards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px"></div>
+    </div>
+    <div id="adm-mb" style="display:none">
+      <div class="adm-stl">สมาชิกทั้งหมด <span class="mbg" id="memCnt">0 คน</span></div>
+      <div class="atbl"><table><thead><tr><th>#</th><th>ชื่อ</th><th>อีเมล</th><th>เบอร์</th><th>จอง</th><th>ยอดรวม</th></tr></thead><tbody id="memTbl"></tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="auth-overlay" id="loginMod">
+  <div class="auth-card">
+    <div class="auth-ban">
+      <button class="acl" onclick="closeA('loginMod')">✕</button>
+      <div class="ctag">Vector168 Tennis Club</div>
+      <h2>เข้าสู่ระบบ</h2><div class="asub">ยินดีต้อนรับกลับมา 👋</div>
+      <div class="bbl b1"></div><div class="bbl b2"></div>
+    </div>
+    <div class="abody">
+      <div class="adots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+      <div class="afg"><label>อีเมล</label><input type="email" id="lEmail" placeholder="example@email.com"></div>
+      <div class="afg"><label>รหัสผ่าน</label><input type="password" id="lPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div style="text-align:right;margin-bottom:10px;margin-top:-6px"><a onclick="openForgot()" style="font-size:12px;color:#F97316;cursor:pointer;font-weight:600">ลืมรหัสผ่าน?</a></div>
+      <button class="btn-auth" onclick="doLogin()">เข้าสู่ระบบ</button>
+      <div class="asw">ยังไม่มีบัญชี? <a onclick="swMod('loginMod','regMod')">สมัครสมาชิก</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div class="auth-overlay" id="regMod">
+  <div class="auth-card">
+    <div class="auth-ban rev">
+      <button class="acl" onclick="closeA('regMod')">✕</button>
+      <div class="ctag">Vector168 Tennis Club</div>
+      <h2>สมัครสมาชิก</h2><div class="asub">เริ่มต้นจองคอร์ดได้เลย 🎾</div>
+      <div class="bbl b1"></div><div class="bbl b2"></div>
+    </div>
+    <div class="abody">
+      <div class="adots"><span class="d3"></span><span class="d1"></span><span class="d2"></span></div>
+      <div class="afg"><label>ชื่อ–นามสกุล</label><input type="text" id="rName" placeholder="กรอกชื่อ–นามสกุล"></div>
+      <div class="afg"><label>เบอร์โทรศัพท์</label><input type="tel" id="rPhone" placeholder="08X-XXX-XXXX"></div>
+      <div class="afg"><label>อีเมล</label><input type="email" id="rEmail" placeholder="example@email.com"></div>
+      <div class="afg"><label>รหัสผ่าน</label><input type="password" id="rPass" placeholder="อย่างน้อย 6 ตัวอักษร"></div>
+      <button class="btn-auth rev" onclick="doReg()">สมัครสมาชิก</button>
+      <div class="asw">มีบัญชีแล้ว? <a onclick="swMod('regMod','loginMod')">เข้าสู่ระบบ</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div class="adm-lo-ov" id="admLo">
+  <div class="adm-lo-card">
+    <div class="adm-lo-top"><div class="adm-sh">🛡️</div><h3>Admin Dashboard</h3><p>Vector168 Tennis Club</p></div>
+    <div class="adm-lo-body">
+      <div class="adm-fg"><label>Username</label><input type="text" id="aUser" value="admin" placeholder="admin"></div>
+      <div class="adm-fg"><label>Password</label><input type="password" id="aPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doAdmLogin()"></div>
+      <button class="btn-adm-lo" onclick="doAdmLogin()">🔐 เข้าสู่ระบบหลังบ้าน</button>
+      <div class="adm-hint">Username: admin | Password: admin168</div>
+      <div class="adm-err" id="aErr">⚠️ ข้อมูลไม่ถูกต้อง</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT -->
+<div class="overlay" id="payMod">
+  <div class="modal" style="text-align:center;min-height:auto">
+    <button class="mcl" onclick="closeA('payMod')">✕</button>
+    <h2>ชำระเงิน</h2><div class="sub">สแกน QR แล้วแนบสลิปเพื่อยืนยัน</div>
+    <div class="amdis"><div class="al">ยอดที่ต้องชำระ</div><div class="av"><span id="qrAmt">0</span> บาท</div></div>
+    <div class="qrbox" style="text-align:center">
+      <img id="qrImg" src="" alt="QR PromptPay" style="width:220px;height:220px;border-radius:8px;display:block;margin:0 auto">
+      <div style="font-size:12px;color:#93c5fd;margin-top:8px;font-weight:600">PromptPay · 094-364-5323</div>
+    </div>
+    <div id="payDet" style="text-align:left;font-size:12px;color:var(--muted);background:var(--d3);border-radius:8px;padding:11px;margin-bottom:11px"></div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div>เปิดแอปธนาคาร สแกน QR ชำระ <b id="payLbl">0</b> บาท</div>
+      <div class="step"><div class="sn">2</div>บันทึกหน้าจอสลิปการโอน</div>
+      <div class="step"><div class="sn">3</div>แนบสลิปด้านล่าง แล้วกดยืนยัน</div>
+    </div>
+    <div class="slip-sec">
+      <div class="slip-lbl">📎 แนบสลิปการโอนเงิน <span class="slip-req">* จำเป็น</span></div>
+      <div class="slip-drop" id="slipDrop" ondragover="slipDrag(event,true)" ondragleave="slipDrag(event,false)" ondrop="slipDropF(event)">
+        <input type="file" id="slipFile" accept="image/*" onchange="slipChange(this)">
+        <div class="di">🖼️</div><div class="dt">คลิกหรือลากสลิปมาวาง</div><div class="ds">JPG, PNG · ไม่เกิน 5MB</div>
+      </div>
+      <div class="slip-prev" id="slipPrev">
+        <img id="slipImg" src="" alt="สลิป">
+        <div class="sn2" id="slipFN"></div>
+        <button class="slip-rm" onclick="rmSlip()">✕</button>
+      </div>
+      <div class="slip-ok" id="slipOk">✅ แนบสลิปเรียบร้อย</div>
+    </div>
+    <button class="btn-pay" id="btnPay" onclick="confirmPay()">📎 กรุณาแนบสลิปก่อนยืนยัน</button>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="overlay" id="succMod">
+  <div class="modal" style="text-align:center">
+    <div class="succ-ic">✅</div>
+    <h2>ส่งคำขอสำเร็จ!</h2>
+    <p style="color:var(--muted);font-size:13px;margin:7px 0 3px">หมายเลขการจอง</p>
+    <div class="bref" id="bRef">VEC-00000</div>
+    <div style="background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-radius:8px;padding:10px;font-size:12px;color:#FCD34D;margin-bottom:12px">⏳ รอแอดมินตรวจสอบสลิป</div>
+    <div id="succDet" style="font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:14px"></div>
+    <button class="btn-full btn-g" onclick="closeA('succMod');swTab('myb')">ดูการจองของฉัน</button>
+    <button class="btn-full btn-o" onclick="closeA('succMod')" style="margin-top:8px">จองเพิ่มเติม</button>
+  </div>
+</div>
+
+<!-- SLIP FULL VIEW -->
+<div class="slov" id="slFull" onclick="closeA('slFull')">
+  <img id="slFullImg" src="" alt="">
+  <button onclick="closeA('slFull')">✕</button>
+</div>
+
+<!-- FORGOT -->
+<div class="auth-overlay" id="forgotMod">
+  <div class="auth-card">
+    <div class="auth-ban" style="background:linear-gradient(135deg,#2979FF,#E91E8C,#FF6EC7)">
+      <button class="acl" onclick="closeA('forgotMod');openA('loginMod')">✕</button>
+      <div class="ctag">Vector168 Tennis Club</div>
+      <h2>ลืมรหัสผ่าน</h2><div class="asub">ตั้งรหัสผ่านใหม่ได้เลย</div>
+      <div class="bbl b1"></div><div class="bbl b2"></div>
+    </div>
+    <div class="abody">
+      <div class="adots"><span class="d2"></span><span class="d1"></span><span class="d3"></span></div>
+      <div class="fstep active" id="fs1">
+        <div class="fp-ok">กรอกอีเมลที่ลงทะเบียนไว้</div>
+        <div class="fp-er" id="fe1">ไม่พบอีเมลนี้ในระบบ</div>
+        <div class="afg"><label>อีเมล</label><input type="email" id="fpEm" placeholder="example@email.com" onkeydown="if(event.key==='Enter')fpS1()"></div>
+        <button class="btn-auth" style="background:linear-gradient(135deg,#E91E8C,#2979FF)" onclick="fpS1()">ค้นหาบัญชี</button>
+      </div>
+      <div class="fstep" id="fs2">
+        <div class="fp-ok" id="fpFound">พบบัญชีแล้ว</div>
+        <div class="fp-er" id="fe2">รหัสผ่านไม่ตรงกัน</div>
+        <div class="afg"><label>รหัสผ่านใหม่</label><input type="password" id="fpNP" placeholder="อย่างน้อย 6 ตัว"></div>
+        <div class="afg"><label>ยืนยันรหัสผ่าน</label><input type="password" id="fpCP" placeholder="กรอกอีกครั้ง" onkeydown="if(event.key==='Enter')fpS2()"></div>
+        <button class="btn-auth" style="background:linear-gradient(135deg,#2979FF,#E91E8C)" onclick="fpS2()">บันทึกรหัสผ่านใหม่</button>
+        <div class="asw" style="margin-top:10px"><a onclick="fpBack()">กลับ</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="notif" id="notif"><span id="nIc">✅</span><span id="nMsg"></span></div>
+
+<script>
+var mem=[],bkg=[],cu=null,selCt=1,selDt=null,selSlots=[],slipDU=null,slipNm='';
+var GAS='https://script.google.com/macros/s/AKfycbz9hefKzb0s3HF9o9KXVc9q7jT6C2ujsd8tY5p_odLL96Rwf_SZ_mF4WaZr5czW5w_yDg/exec';
+var DAYS=['อา','จ','อ','พ','พฤ','ศ','ส'];
+var MO=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+
+function sv(){localStorage.setItem('v369_m',JSON.stringify(mem));localStorage.setItem('v369_b',JSON.stringify(bkg));localStorage.setItem('v369_p',JSON.stringify(pkgs));}
+async function fbSaveBooking(b){
+  if(!window._db||!window._fs){return;}
+  try{
+    var d=Object.assign({},b);
+    var slipData=d.slip;
+    delete d.slip;delete d._id;
+    // เก็บ slipRef เพื่อให้ Admin ดึงจาก localStorage ได้
+    if(slipData){
+      d.hasSlip=true;
+      // เก็บ slip ใน localStorage ด้วย key=ref (ทุกเครื่องที่จอง)
+      try{localStorage.setItem('slip_'+b.ref, slipData);}catch(e){}
+    }
+    if(b._id){await window._fs.updateDoc(window._fs.doc(window._db,'bookings',b._id),d);}
+    else{var r=await window._fs.addDoc(window._fs.collection(window._db,'bookings'),d);b._id=r.id;}
+  }catch(e){console.error('fbSaveBooking',e);}
+}
+async function fbSaveMember(m){
+  if(!window._db||!window._fs){return;}
+  try{
+    var d=Object.assign({},m);delete d._id;
+    if(m._id){await window._fs.updateDoc(window._fs.doc(window._db,'members',m._id),d);}
+    else{var r=await window._fs.addDoc(window._fs.collection(window._db,'members'),d);m._id=r.id;}
+  }catch(e){console.error('fbSaveMember',e);}
+}
+function fbListen(){
+  window._fs.onSnapshot(window._fs.collection(window._db,'bookings'),function(snap){
+    bkg=snap.docs.map(function(d){return Object.assign({},d.data(),{_id:d.id});});
+    sv();
+    // อัปเดต UI ทันทีทุกครั้งที่ข้อมูลเปลี่ยน
+    buildTG&&buildTG();
+    // ถ้าอยู่หน้า Admin ให้รีเฟรชข้อมูลด้วย
+    var admPage=document.getElementById('adminPage');
+    if(admPage&&admPage.classList.contains('active')){
+      var activeTab=document.querySelector('.anb.active');
+      if(activeTab){
+        var tab=activeTab.id.replace('at-','');
+        if(tab==='ov')renderOv();
+        if(tab==='bk')renderBkTbl();
+        if(tab==='sl')renderSlips();
+        if(tab==='sc')renderSch();
+        if(tab==='mb')renderMem();
+  if(tab==='pk'){
+    // โหลด packages จาก Firestore ก่อน render
+    if(window._db&&window._fs){
+      window._fs.getDocs(window._fs.collection(window._db,'packages')).then(function(snap){
+        pkgs=snap.docs.map(function(d){return Object.assign({},d.data(),{_id:d.id});});
+        sv();renderAdmPkgs();
+      }).catch(function(){renderAdmPkgs();});
+    } else {renderAdmPkgs();}
+  }
+      }
+    }
+    // อัปเดตการจองของฉัน
+    var mybTab=document.getElementById('mybTab');
+    if(mybTab&&mybTab.style.display!=='none')buildMyB();
+  });
+  window._fs.onSnapshot(window._fs.collection(window._db,'members'),function(snap){
+    mem=snap.docs.map(function(d){return Object.assign({},d.data(),{_id:d.id});});
+    sv();
+    var s=localStorage.getItem('v369_s')||'';
+    if(s&&!cu){cu=mem.find(function(m){return m.email===s;})||null;if(cu)updHdr();}
+  });
+  // Packages real-time sync
+  window._fs.onSnapshot(window._fs.collection(window._db,'packages'),function(snap){
+    pkgs=snap.docs.map(function(d){return Object.assign({},d.data(),{_id:d.id});});
+    sv();
+    var pend=pkgs.filter(function(p){return p.status==='pending';});
+    var pkTab=document.getElementById('at-pk');
+    if(pkTab)pkTab.textContent='📦 แพ็คเกจ'+(pend.length?' ('+pend.length+')':'');
+    var admPage=document.getElementById('adminPage');
+    if(admPage&&admPage.classList.contains('active')){
+      var activeTab=document.querySelector('.anb.active');
+      if(activeTab&&activeTab.id==='at-pk')renderAdmPkgs();
+    }
+    var myTab=document.getElementById('pkgMyTab');
+    if(myTab&&myTab.style.display!=='none')renderMyPkgs();
+  });
+}
+function ld(){try{mem=JSON.parse(localStorage.getItem('v369_m')||'[]');}catch(e){mem=[];}try{bkg=JSON.parse(localStorage.getItem('v369_b')||'[]');}catch(e){bkg=[];}try{pkgs=JSON.parse(localStorage.getItem('v369_p')||'[]');}catch(e){pkgs=[];}}
+function gp(dt,h){var d=dt.getDay();return(d===0||d===6)?450:(h>=16?450:350);}
+function ct(dt,slots){var t=0;slots.forEach(function(h){t+=gp(dt,h);});return t;}
+function isBooked(court,dt,h){return bkg.some(function(b){return b.court===court&&b.date===dt.toDateString()&&h>=b.sh&&h<b.eh;});}
+function ft(h){return h+':00';}
+function fd(dt){return DAYS[dt.getDay()]+' '+dt.getDate()+' '+MO[dt.getMonth()]+' '+(dt.getFullYear()+543);}
+
+function buildDS(){
+  var s=document.getElementById('dateStrip');s.innerHTML='';
+  var td=new Date();td.setHours(0,0,0,0);
+  for(var i=0;i<=30;i++){
+    var d=new Date(td);d.setDate(d.getDate()+i);
+    var chip=document.createElement('div');
+    chip.className='dchip'+(selDt&&d.toDateString()===selDt.toDateString()?' sel':'');
+    chip.innerHTML='<div class="dn">'+DAYS[d.getDay()]+'</div><div class="dd">'+d.getDate()+'</div><div class="dm">'+MO[d.getMonth()]+'</div>';
+    (function(dd){chip.onclick=function(){selDt=new Date(dd);selSlots=[];buildDS();buildTG();updSum();};})(d);
+    s.appendChild(chip);
+  }
+}
+function buildTG(){
+  var g=document.getElementById('timeGrid');g.innerHTML='';
+  if(!selDt){g.innerHTML='<div style="color:#93c5fd;font-size:13px;padding:12px">กรุณาเลือกวันที่ก่อน</div>';return;}
+  var now=new Date();
+  var wrap=document.createElement('div');
+  wrap.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:14px;max-width:320px';
+  for(var h=10;h<22;h++){
+    var booked=isBooked(selCt,selDt,h);
+    var past=selDt.toDateString()===now.toDateString()&&h<=now.getHours();
+    var sel=selSlots.indexOf(h)>=0;
+    var price=gp(selDt,h);
+    var slot=document.createElement('div');
+    var base='border-radius:8px;padding:10px 2px;text-align:center;cursor:pointer;font-size:13px;font-family:Kanit,sans-serif;font-weight:600;transition:all .15s;';
+    if(booked) slot.style.cssText=base+'background:rgba(192,57,43,.15);border:1px solid rgba(192,57,43,.4);color:#888;cursor:not-allowed;';
+    else if(sel) slot.style.cssText=base+'background:linear-gradient(135deg,#E91E8C,#2563eb);border:2px solid #E91E8C;color:#fff;box-shadow:0 0 12px rgba(233,30,140,.5);';
+    else slot.style.cssText=base+'background:#1a2060;border:1px solid #2a3a90;color:#fff;';
+    if(past&&!booked) slot.style.opacity='.35';
+    slot.innerHTML=h+':00<div style="font-size:10px;color:'+(sel?'rgba(255,255,255,.8)':'#FF69B4')+';margin-top:1px">'+(sel?'✓':price+'฿')+'</div>';
+    if(!booked&&!past)(function(hh){slot.onclick=function(){togSlot(hh);};})(h);
+    wrap.appendChild(slot);
+  }
+  g.appendChild(wrap);
+}
+function togSlot(h){
+  if(!selDt){notif('กรุณาเลือกวันที่ก่อน',true);return;}
+  var idx=selSlots.indexOf(h);
+  if(idx>=0){
+    var mn=Math.min.apply(null,selSlots),mx=Math.max.apply(null,selSlots);
+    if(h===mn||h===mx){selSlots.splice(idx,1);}
+    else{notif('ยกเลิกได้เฉพาะชั่วโมงแรกหรือสุดท้าย',true);return;}
+  } else {
+    if(selSlots.length===0){selSlots=[h];}
+    else{
+      var mn2=Math.min.apply(null,selSlots),mx2=Math.max.apply(null,selSlots);
+      if(h===mn2-1)selSlots.unshift(h);
+      else if(h===mx2+1)selSlots.push(h);
+      else{notif('ต้องเลือกชั่วโมงที่ต่อเนื่องกัน',true);return;}
+    }
+  }
+  buildTG();updSum();
+}
+function selCourt(n){selCt=n;selSlots=[];document.getElementById('ct1').className='ctab'+(n===1?' sel':'');document.getElementById('ct2').className='ctab'+(n===2?' sel':'');buildTG();updSum();}
+function updSum(){
+  var el=document.getElementById('sumContent');
+  if(!selDt||selSlots.length===0){
+    el.innerHTML='<div style="text-align:center;padding:20px 0;color:#93c5fd;font-size:13px"><div style="font-size:28px;margin-bottom:8px">🎾</div>คลิกเลือกช่วงเวลา</div>';
+    return;
+  }
+  var s=selSlots.slice().sort(function(a,b){return a-b;});
+  var sh=s[0],eh=s[s.length-1]+1,dur=s.length,total=ct(selDt,s);
+  var ds=fd(selDt);
+  var bkRows='';
+  s.forEach(function(h){
+    bkRows+='<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:12px">'
+      +'<span style="color:#FF69B4">'+h+':00–'+(h+1)+':00</span>'
+      +'<span style="color:#fff;font-weight:600">'+gp(selDt,h).toLocaleString()+'฿</span></div>';
+  });
+  el.innerHTML=
+    '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:13px">'
+      +'<span style="color:#93c5fd">คอร์ด</span><span style="color:#fff;font-weight:600">คอร์ด '+(selCt===1?'A':'B')+'</span></div>'
+    +'<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:13px">'
+      +'<span style="color:#93c5fd">วันที่</span><span style="color:#fff;font-weight:600;font-size:12px">'+ds+'</span></div>'
+    +'<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:13px">'
+      +'<span style="color:#93c5fd">เวลา</span><span style="color:#fff;font-weight:600">'+sh+':00–'+eh+':00</span></div>'
+    +'<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:13px">'
+      +'<span style="color:#93c5fd">ระยะเวลา</span><span style="color:#fff;font-weight:600">'+dur+' ชม.</span></div>'
+    +'<div style="margin:10px 0 6px 0">'+bkRows+'</div>'
+    +'<div style="background:rgba(255,255,255,.05);border-radius:8px;padding:10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">'
+      +'<span style="color:#93c5fd;font-size:13px">ยอดรวม</span>'
+      +'<span style="font-size:22px;font-weight:800;color:#FF69B4">฿'+total.toLocaleString()+'</span></div>'
+    +'<div id="payMethodDiv"></div>'
+    +'<div style="text-align:center;font-size:11px;color:#93c5fd;margin-top:8px">ชำระผ่าน PromptPay · ต้องแนบสลิป</div>';
+  setTimeout(renderPayMethod,0);
+}
+
+// ══ PACKAGE FUNCTIONS ══
+function buyPkg(type){
+  if(!cu){document.getElementById('loginMod').classList.add('open');return;}
+  curPkgType=type;
+  var amt=type==='offpeak'?3500:4500;
+  var label=type==='offpeak'?'OFF PEAK (จ-ศ 10:00-16:00)':'PEAK (จ-ศ 16-22 / ส-อา ทั้งวัน)';
+  document.getElementById('pkgPaySub').textContent='แพ็คเกจ '+label+' · 12 ชั่วโมง';
+  document.getElementById('pkgPayAmt').textContent=amt.toLocaleString();
+  var img=document.getElementById('pkgQrImg');
+  img.src='https://promptpay.io/0943645323/'+amt+'.png';
+  rmPkgSlip();
+  document.getElementById('pkgPayMod').classList.add('open');
+}
+
+function pkgSlipDropF(e){e.preventDefault();var f=e.dataTransfer.files[0];if(f)procPkgSlip(f);}
+function pkgSlipChange(inp){if(inp.files[0])procPkgSlip(inp.files[0]);}
+function procPkgSlip(file){
+  if(file.size>5*1024*1024){notif('ไฟล์เกิน 5MB',true);return;}
+  if(!file.type.startsWith('image/')){notif('รองรับเฉพาะรูปภาพ',true);return;}
+  pkgSlipDU=null;
+  var r=new FileReader();
+  r.onload=function(e){
+    pkgSlipDU=e.target.result;
+    document.getElementById('pkgSlipImg').src=pkgSlipDU;
+    document.getElementById('pkgSlipPrev').style.display='block';
+    document.getElementById('pkgSlipDrop').style.display='none';
+    document.getElementById('pkgSlipOk').classList.add('show');
+    var btn=document.getElementById('pkgBtnPay');
+    btn.className='btn-pay ready';
+    btn.textContent='✅ ยืนยันการซื้อแพ็คเกจ';
+  };
+  r.readAsDataURL(file);
+}
+function rmPkgSlip(){
+  pkgSlipDU=null;
+  var prev=document.getElementById('pkgSlipPrev');if(prev)prev.style.display='none';
+  var drop=document.getElementById('pkgSlipDrop');if(drop)drop.style.display='block';
+  var ok=document.getElementById('pkgSlipOk');if(ok)ok.classList.remove('show');
+  var fi=document.getElementById('pkgSlipFile');if(fi)fi.value='';
+  var btn=document.getElementById('pkgBtnPay');
+  if(btn){btn.className='btn-pay';btn.textContent='📎 กรุณาแนบสลิปก่อนยืนยัน';}
+}
+function confirmPkgPay(){
+  if(!pkgSlipDU){notif('กรุณาแนบสลิปก่อน',true);return;}
+  var amt=curPkgType==='offpeak'?3500:4500;
+  var ref='PKG-'+String(Math.floor(Math.random()*90000)+10000);
+  var exp=new Date();exp.setMonth(exp.getMonth()+2);
+  var pkg={
+    id:ref,type:curPkgType,hours:12,usedHours:0,
+    user:cu.email,name:cu.name,
+    price:amt,status:'pending',
+    slip:pkgSlipDU,
+    expiry:exp.toISOString(),
+    submittedAt:new Date().toISOString()
+  };
+  // เก็บ slip ใน localStorage ทันทีก่อนทำอย่างอื่น
+  try{localStorage.setItem('slip_pkg_'+ref, pkgSlipDU);}catch(e){}
+  pkgs.push(pkg);sv();
+  // อัปโหลด slip ขึ้น Drive ผ่าน GAS
+  bkpPkgSlip(ref, pkgSlipDU);
+  bkpPkg(pkg);
+  document.getElementById('pkgPayMod').classList.remove('open');
+  notif('✅ ส่งคำขอซื้อแพ็คเกจแล้ว รอ Admin อนุมัติ');
+  swPkgTab('my');
+}
+
+function getUsablePkg(dt,h){
+  var d=dt.getDay();
+  var isOffPeak=d>=1&&d<=5&&h>=10&&h<16;
+  var isPeak=(d>=1&&d<=5&&h>=16)||(d===0||d===6);
+  var type=isOffPeak?'offpeak':(isPeak?'peak':null);
+  if(!type||!cu)return null;
+  var now=new Date();
+  return pkgs.find(function(p){
+    return p.user===cu.email&&p.type===type&&p.status==='active'
+      &&(p.hours-p.usedHours)>0
+      &&(!p.expiry||new Date(p.expiry)>now);
+  })||null;
+}
+
+function renderPayMethod(){
+  var el=document.getElementById('payMethodDiv');
+  if(!el)return;
+  if(!selDt||selSlots.length===0){el.innerHTML='';return;}
+  var s=selSlots.slice().sort(function(a,b){return a-b;});
+  var html='<button onclick="procPay()" style="width:100%;background:linear-gradient(135deg,#E91E8C,#2563eb);border:none;color:#fff;padding:13px;border-radius:10px;font-family:Kanit,sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:8px">💳 สแกน QR ชำระเงิน</button>';
+  var allPkg=cu&&s.every(function(h){return getUsablePkg(selDt,h)!==null;});
+  if(allPkg){
+    var pkg=getUsablePkg(selDt,s[0]);
+    if(pkg){
+      var rem=pkg.hours-pkg.usedHours;
+      html+='<button onclick="procPkgBook()" style="width:100%;background:linear-gradient(135deg,#2563eb,#1d4ed8);border:none;color:#fff;padding:13px;border-radius:10px;font-family:Kanit,sans-serif;font-size:14px;font-weight:700;cursor:pointer">📦 ตัดชั่วโมงแพ็คเกจ (เหลือ '+rem+' ชม.)</button>';
+    }
+  }
+  el.innerHTML=html;
+}
+
+function procPkgBook(){
+  if(!cu||!selDt||selSlots.length===0)return;
+  var s=selSlots.slice().sort(function(a,b){return a-b;});
+  var sh=s[0],eh=s[s.length-1]+1,dur=s.length;
+  var pkg=getUsablePkg(selDt,s[0]);
+  if(!pkg){notif('ไม่มีแพ็คเกจที่ใช้ได้',true);return;}
+  if(pkg.hours-pkg.usedHours<dur){notif('ชั่วโมงไม่พอ (เหลือ '+(pkg.hours-pkg.usedHours)+' ชม.)',true);return;}
+  var ds=fd(selDt);
+  var ref='VEC-'+String(Math.floor(Math.random()*90000)+10000);
+  var pidx=pkgs.findIndex(function(p){return p.id===pkg.id;});
+  if(pidx>=0)pkgs[pidx].usedHours+=dur;
+  var remaining=pkg.hours-pkgs[pidx].usedHours;
+  var nb={ref:ref,court:selCt,date:selDt.toDateString(),ds:ds,sh:sh,eh:eh,dur:dur,total:0,
+    user:cu.email,name:cu.name,status:'confirmed',payMethod:'package',pkgId:pkg.id,
+    submittedAt:new Date().toISOString()};
+  bkg.push(nb);sv();
+  bkpPkg(pkgs[pidx]);
+  fbSaveBooking(nb);
+  bkpBook(nb);  // ส่งไป Google Sheets ด้วย
+  // แสดง success modal พร้อมข้อมูลแพ็คเกจ
+  document.getElementById('bRef').textContent=ref;
+  document.getElementById('succDet').innerHTML=
+    'คอร์ด '+(selCt===1?'A':'B')+' · '+ds+'<br>'+sh+':00–'+eh+':00 น.<br>'
+    +'<div style="margin-top:10px;background:rgba(37,99,235,.15);border:1px solid #2563eb;border-radius:8px;padding:10px">'
+    +'<div style="font-size:12px;color:#93c5fd;font-weight:700;margin-bottom:4px">📦 ตัดแพ็คเกจสำเร็จ</div>'
+    +'<div style="font-size:13px;color:#fff">ใช้ไป <b style="color:#FF69B4">'+dur+' ชม.</b> จาก Package '+pkg.id+'</div>'
+    +'<div style="font-size:16px;font-weight:800;color:#60a5fa;margin-top:4px">⏱️ เหลือ '+remaining+' ชม.</div>'
+    +'</div>';
+  openA('succMod');
+  selSlots=[];buildTG();updSum();
+}
+
+function renderMyPkgs(){
+  var el=document.getElementById('myPkgList');
+  if(!el)return;
+  var mine=pkgs.filter(function(p){return p.user===cu.email;});
+  if(!mine.length){
+        var btn=document.createElement('button');
+    btn.onclick=function(){swPkgTab('buy');};
+    btn.style.cssText='background:linear-gradient(135deg,#E91E8C,#2563eb);border:none;color:#fff;padding:10px 24px;border-radius:8px;font-family:Kanit,sans-serif;font-size:13px;font-weight:700;cursor:pointer;margin-top:14px';
+    btn.textContent='ซื้อแพ็คเกจ';
+    var wrap=document.createElement('div');
+    wrap.style.cssText='text-align:center;padding:40px 0;color:#93c5fd';
+    wrap.innerHTML='<div style="font-size:40px;margin-bottom:12px">📦</div><div>ยังไม่มีแพ็คเกจ</div>';
+    wrap.appendChild(btn);
+    el.innerHTML='';el.appendChild(wrap);
+    return;
+  }
+  el.innerHTML=mine.slice().reverse().map(function(p){
+    var rem=p.hours-p.usedHours;
+    var pct=Math.round((rem/p.hours)*100);
+    var isOff=p.type==='offpeak';
+    var col=isOff?'#60a5fa':'#FF69B4';
+    var label=isOff?'OFF PEAK':'PEAK';
+    var range=isOff?'จ-ศ 10:00–16:00':'จ-ศ 16-22 / ส-อา ทั้งวัน';
+    var expStr='';
+    if(p.expiry){var ed=new Date(p.expiry);expStr='หมดอายุ: '+ed.getDate()+' '+['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][ed.getMonth()]+' '+(ed.getFullYear()+543);}
+    var stBadge=p.status==='active'
+      ?'<span style="background:rgba(16,185,129,.2);border:1px solid #10b981;color:#34d399;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700">✅ ใช้งานได้</span>'
+      :p.status==='pending'
+      ?'<span style="background:rgba(245,158,11,.15);border:1px solid #f59e0b;color:#fcd34d;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700">⏳ รอ Admin อนุมัติ</span>'
+      :'<span style="background:rgba(239,68,68,.15);border:1px solid #ef4444;color:#f87171;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700">❌ หมดอายุ</span>';
+    return '<div style="background:#1a2060;border:1px solid '+(isOff?'#2563eb':'#E91E8C')+';border-radius:14px;padding:18px;margin-bottom:14px">'
+      +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">'
+      +'<span style="background:linear-gradient(135deg,'+(isOff?'#2563eb,#1d4ed8':'#E91E8C,#be185d')+');border-radius:6px;padding:3px 10px;font-size:11px;font-weight:700;color:#fff">'+label+'</span>'
+      +stBadge+'</div>'
+      +'<div style="font-size:11px;color:#93c5fd;margin-bottom:4px">'+range+'</div>'
+      +'<div style="font-size:11px;color:#64748B;margin-bottom:8px">Ref: '+p.id+'</div>'
+      +(expStr?'<div style="font-size:12px;color:#f59e0b;margin-bottom:8px">⏰ '+expStr+'</div>':'')
+      +(p.status==='active'
+        ?'<div style="margin-bottom:4px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span style="color:#fff;font-weight:600">ชั่วโมงคงเหลือ</span><span style="color:'+col+';font-weight:800">'+rem+' / '+p.hours+' ชม.</span></div>'
+        +'<div style="background:#0d1240;border-radius:6px;height:8px;overflow:hidden"><div style="width:'+pct+'%;height:100%;background:linear-gradient(90deg,'+(isOff?'#2563eb,#60a5fa':'#E91E8C,#FF69B4')+');border-radius:6px"></div></div></div>':'')
+      +'</div>';
+  }).join('');
+}
+
+function swPkgTab(tab){
+  document.querySelectorAll('#pkgPage .ntab').forEach(function(t,i){
+    t.classList.toggle('active',(i===0&&tab==='buy')||(i===1&&tab==='my'));
+  });
+  document.getElementById('pkgBuyTab').style.display=tab==='buy'?'block':'none';
+  document.getElementById('pkgMyTab').style.display=tab==='my'?'block':'none';
+  if(tab==='my')renderMyPkgs();
+}
+
+function bkpPkgSlip(pkgId,b64){
+  // อัปโหลด slip Package ขึ้น Google Drive ผ่าน GAS (เหมือน bkpSlip ของ booking)
+  if(!GAS||!b64)return;
+  fetch(GAS,{method:'POST',body:JSON.stringify({action:'saveSlip',ref:pkgId,imageBase64:b64})})
+    .then(function(r){return r.json();})
+    .then(function(res){
+      if(res&&res.slipUrl){
+        // บันทึก Drive URL กลับลง pkgs array, localStorage, Firestore
+        var idx=pkgs.findIndex(function(p){return p.id===pkgId;});
+        if(idx>=0){
+          pkgs[idx].slipDriveUrl=res.slipUrl;
+          sv();
+          if(window._db&&window._fs&&pkgs[idx]._id){
+            window._fs.updateDoc(window._fs.doc(window._db,'packages',pkgs[idx]._id),{slipDriveUrl:res.slipUrl}).catch(function(){});
+          }
+        }
+        try{localStorage.setItem('slipUrl_pkg_'+pkgId, res.slipUrl);}catch(e){}
+      }
+    }).catch(function(){});
+}
+function bkpPkg(p){
+  // อัปโหลด slip ไป Drive ถ้ายังไม่มี Drive URL
+  if(p.slip&&!p.slipDriveUrl){
+    bkpPkgSlip(p.id, p.slip);
+  }
+  // Save to Firestore (ไม่ส่ง slip base64)
+  if(window._db&&window._fs){
+    var d=Object.assign({},p);
+    var slipData=d.slip;
+    delete d.slip;delete d._id;
+    if(slipData)d.hasSlip=true;
+    if(p._id){
+      window._fs.updateDoc(window._fs.doc(window._db,'packages',p._id),d).catch(function(e){console.error('fbPkg update',e);});
+    } else {
+      window._fs.addDoc(window._fs.collection(window._db,'packages'),d).then(function(r){p._id=r.id;sv();}).catch(function(e){console.error('fbPkg add',e);});
+    }
+  }
+  // Backup to Google Sheets (ไม่ส่ง slip base64)
+  if(!GAS)return;
+  var d2=Object.assign({},p);delete d2.slip;delete d2._id;
+  fetch(GAS,{method:'POST',body:JSON.stringify(Object.assign({action:'savePackage'},d2))}).catch(function(){});
+}
+
+function approvePkg(id){
+  var idx=pkgs.findIndex(function(p){return p.id===id;});
+  if(idx<0)return;
+  pkgs[idx].status='active';
+  if(!pkgs[idx].expiry){var exp=new Date();exp.setMonth(exp.getMonth()+2);pkgs[idx].expiry=exp.toISOString();}
+  sv();
+  bkpPkg(pkgs[idx]);
+  notif('✅ อนุมัติแพ็คเกจ '+id+' แล้ว');
+  renderAdmPkgs();renderOv();
+}
+
+function renderAdmPkgs(){
+  var pend=pkgs.filter(function(p){return p.status==='pending';});
+  var pendEl=document.getElementById('pkgPendCnt');
+  if(pendEl)pendEl.textContent=pend.length+' รออนุมัติ';
+  var c=document.getElementById('pkgAdmCards');
+  if(!c)return;
+  var all=pkgs.slice().sort(function(a,b){return new Date(b.submittedAt||0).getTime()-new Date(a.submittedAt||0).getTime();});
+  if(!all.length){c.innerHTML='<div style="color:#334155;font-size:13px;padding:30px;text-align:center;grid-column:1/-1">ยังไม่มีแพ็คเกจ</div>';return;}
+  c.innerHTML=all.map(function(p){
+    var isOff=p.type==='offpeak';
+    var col=isOff?'#2563eb':'#E91E8C';
+    var label=isOff?'OFF PEAK':'PEAK';
+    var rem=p.hours-p.usedHours;
+    var expStr='';
+    if(p.expiry){var ed=new Date(p.expiry);expStr=ed.getDate()+'/'+(ed.getMonth()+1)+'/'+(ed.getFullYear()+543);}
+    var stBadge=p.status==='active'?'<span class="bcon">✅ ใช้งานได้</span>':p.status==='pending'?'<span class="bpen">⏳ รออนุมัติ</span>':'<span style="color:#f87171">❌ หมดอายุ</span>';
+    // แสดงสลิปเฉพาะตอน pending เท่านั้น (active ไม่ต้องแสดงแล้ว)
+    var slipSrc=p.status==='pending'?(p.slipDriveUrl||localStorage.getItem('slipUrl_pkg_'+p.id)||p.slip||localStorage.getItem('slip_pkg_'+p.id)||''):'';
+    return '<div style="background:#0F172A;border:1px solid '+col+';border-radius:12px;overflow:hidden">'
+      +'<div style="padding:14px;border-bottom:1px solid #1E293B">'
+      +'<div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-weight:700;color:#F1F5F9">'+p.id+'</span>'+stBadge+'</div>'
+      +'<div style="font-size:13px;font-weight:700;color:'+col+'">'+label+' · '+p.price.toLocaleString()+' ฿</div>'
+      +'<div style="font-size:12px;color:#64748B;margin-top:2px">'+p.name+' · '+p.user+'</div>'
+      +(expStr?'<div style="font-size:11px;color:#f59e0b;margin-top:4px">หมดอายุ: '+expStr+'</div>':'')
+      +'<div style="font-size:12px;color:#94A3B8;margin-top:4px">เหลือ: <b style="color:'+col+'">'+rem+'/'+p.hours+' ชม.</b></div>'
+      +(p.submittedAt?'<div style="font-size:11px;color:#475569;margin-top:2px">สมัคร: '+new Date(p.submittedAt).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})+'</div>':'')
+      +'</div>'
+      +'<div style="padding:12px;border-bottom:1px solid #1E293B">'
+      +(slipSrc
+        ?(function(){
+          var isDrive=slipSrc.indexOf('https://')===0;
+          var fmatch=isDrive&&(slipSrc.match(/[?&]id=([^&]+)/)||slipSrc.match(/\/d\/([^\/\?]+)/));
+          var fid=fmatch?fmatch[1]:'';
+          var thumbSrc=fid?'https://drive.google.com/thumbnail?id='+fid+'&sz=w400':slipSrc;
+          var openFn=isDrive?'window.open(\''+slipSrc+'\',\'_blank\')':'(function(){document.getElementById(\'slFullImg\').src=\''+slipSrc+'\';document.getElementById(\'slFull\').classList.add(\'open\');})()';
+          return '<div style="font-size:11px;color:#94A3B8;margin-bottom:6px;font-weight:600">🧾 สลิปการชำระเงิน</div>'
+            +'<img src="'+thumbSrc+'" style="width:100%;max-height:160px;object-fit:contain;border-radius:6px;border:1px solid #334155;cursor:pointer" onclick="'+openFn+'">'
+            +'<div style="font-size:10px;color:#475569;margin-top:4px;text-align:center">'+(isDrive?'คลิกเปิดสลิป Google Drive':'คลิกดูขนาดเต็ม')+'</div>';
+        })()
+        :'<div style="color:#475569;font-size:12px;text-align:center;padding:10px">⚠️ ไม่พบสลิป</div>')
+      +'</div>'
+      +(p.status==='pending'?'<div style="padding:12px"><button class="btn-apv" style="width:100%;padding:10px" id="ab-'+p.id+'">✅ อนุมัติแพ็คเกจ</button></div>':'')
+      +'</div>';
+  }).join('');
+  c.querySelectorAll('[id^="ab-"]').forEach(function(btn){
+    (function(id){btn.onclick=function(){approvePkg(id);};})(btn.id.replace('ab-',''));
+  });
+}
+
+function viewSlipFromPkg(id){
+  var p=pkgs.find(function(x){return x.id===id;});
+  if(p&&p.slip){document.getElementById('slFullImg').src=p.slip;document.getElementById('slFull').classList.add('open');}
+}
+
+function procPay(){
+  if(!cu){openA('loginMod');return;}
+  if(!selDt||selSlots.length===0)return;
+  var s=selSlots.slice().sort(function(a,b){return a-b;});
+  var total=ct(selDt,s),sh=s[0],eh=s[s.length-1]+1,ds=fd(selDt);
+  document.getElementById('qrAmt').textContent=total.toLocaleString();
+  document.getElementById('payLbl').textContent=total.toLocaleString();
+  document.getElementById('payDet').innerHTML='<b>คอร์ด '+(selCt===1?'A':'B')+'</b> · '+ds+'<br>เวลา '+sh+':00–'+eh+':00 น. · '+s.length+' ชั่วโมง';
+  rmSlip();drawQR(total);openA('payMod');
+}
+
+function genPromptPayPayload(phone,amount){
+  var norm=phone.replace(/[^0-9]/g,'');
+  if(norm.length===10&&norm[0]==='0')norm='0066'+norm.substring(1);
+  var guid='A000000677010111';
+  var aid='00'+String(guid.length).padStart(2,'0')+guid;
+  var pid='01'+String(norm.length).padStart(2,'0')+norm;
+  var merchant='29'+String((aid+pid).length).padStart(2,'0')+(aid+pid);
+  var amtStr=amount.toFixed(2);
+  var amtF='54'+String(amtStr.length).padStart(2,'0')+amtStr;
+  var body='000201'+merchant+'5303764'+amtF+'5802TH6304';
+  var crc=0xFFFF;
+  for(var i=0;i<body.length;i++){
+    crc^=body.charCodeAt(i)<<8;
+    for(var j=0;j<8;j++)crc=(crc&0x8000)?(crc<<1)^0x1021:(crc<<1);
+  }
+  return body+(crc&0xFFFF).toString(16).toUpperCase().padStart(4,'0');
+}
+
+function drawQR(amt){
+  var img=document.getElementById('qrImg');
+  if(!img)return;
+  img.style.display='block';
+  img.style.width='155px';
+  img.style.height='155px';
+  // ลอง promptpay.io ก่อน fallback เป็น qrserver
+  img.onerror=function(){
+    try{
+      var payload=genPromptPayPayload('0943645323',amt);
+      img.onerror=function(){
+        // fallback 2: ใช้ qr-code-generator
+        img.onerror=null;
+        img.src='https://chart.googleapis.com/chart?chs=200x200&cht=qr&chl='+encodeURIComponent(genPromptPayPayload('0943645323',amt));
+      };
+      img.src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data='+encodeURIComponent(payload);
+    }catch(e){}
+  };
+  img.src='https://promptpay.io/0943645323/'+amt+'.png';
+}
+
+function slipDrag(e,on){e.preventDefault();document.getElementById('slipDrop').style.borderColor=on?'var(--g)':'var(--bdr)';}
+function slipDropF(e){e.preventDefault();var f=e.dataTransfer.files[0];if(f)procSlip(f);}
+function slipChange(inp){if(inp.files[0])procSlip(inp.files[0]);}
+function procSlip(file){
+  if(file.size>5*1024*1024){notif('ไฟล์เกิน 5MB',true);return;}
+  if(!file.type.startsWith('image/')){notif('รองรับเฉพาะรูปภาพ',true);return;}
+  slipNm=file.name;
+  var r=new FileReader();
+  r.onload=function(e){
+    slipDU=e.target.result;
+    document.getElementById('slipImg').src=slipDU;
+    document.getElementById('slipFN').textContent=file.name;
+    document.getElementById('slipPrev').style.display='block';
+    document.getElementById('slipDrop').style.display='none';
+    document.getElementById('slipOk').classList.add('show');
+    var btn=document.getElementById('btnPay');
+    btn.className='btn-pay ready';btn.textContent='✅ ยืนยันการชำระเงิน';
+  };
+  r.readAsDataURL(file);
+}
+function rmSlip(){
+  slipDU=null;slipNm='';
+  document.getElementById('slipImg').src='';
+  document.getElementById('slipPrev').style.display='none';
+  document.getElementById('slipDrop').style.display='block';
+  document.getElementById('slipOk').classList.remove('show');
+  document.getElementById('slipFile').value='';
+  var btn=document.getElementById('btnPay');
+  btn.className='btn-pay';btn.textContent='📎 กรุณาแนบสลิปก่อนยืนยัน';
+}
+function confirmPay(){
+  if(!slipDU){notif('กรุณาแนบสลิปก่อน',true);return;}
+  var s=selSlots.slice().sort(function(a,b){return a-b;});
+  var sh=s[0],eh=s[s.length-1]+1,total=ct(selDt,s);
+  var ref='VEC-'+String(Math.floor(Math.random()*90000)+10000);
+  var ds=fd(selDt);
+  var nb={ref:ref,court:selCt,date:selDt.toDateString(),ds:ds,sh:sh,eh:eh,dur:s.length,total:total,user:cu.email,name:cu.name,status:'pending',slip:slipDU,slipN:slipNm,at:new Date().toISOString()};
+  bkg.push(nb);sv();
+  // เก็บ slip ใน localStorage ด้วย key เพื่อให้ Admin เห็นได้
+  try{localStorage.setItem('slip_'+ref, slipDU);}catch(e){}
+  fbSaveBooking(nb);bkpBook(nb);bkpSlip(ref,slipDU);
+  document.getElementById('bRef').textContent=ref;
+  document.getElementById('succDet').innerHTML='คอร์ด '+(selCt===1?'A':'B')+' · '+ds+'<br>'+sh+':00–'+eh+':00 น.<br>ยอดชำระ <b style="color:var(--gold)">'+total.toLocaleString()+' บาท</b>';
+  closeA('payMod');openA('succMod');
+  selSlots=[];buildTG();updSum();
+}
+function buildMyB(){
+  var lst=document.getElementById('bList');
+  var mine=bkg.filter(function(b){return cu&&b.user===cu.email;});
+  if(!mine.length){lst.innerHTML='<div class="empty" style="padding:50px 0"><div class="ei">📋</div><div>ยังไม่มีการจอง</div></div>';return;}
+  lst.innerHTML=mine.slice().reverse().map(function(b){
+    var d=new Date(b.date);
+    var st=b.status==='pending'?'<span class="bstat sp">⏳ รอตรวจ</span>':'<span class="bstat sc">✅ ยืนยัน</span>';
+    return '<div class="bitem"><div class="bdb"><div class="bm">'+MO[d.getMonth()]+'</div><div class="bd">'+d.getDate()+'</div></div>'
+      +'<div class="binfo"><div class="bc">🎾 คอร์ด '+(b.court===1?'A':'B')+' · '+b.ref+'</div><div class="bt">'+b.sh+':00–'+b.eh+':00 น. · '+b.dur+' ชม.</div></div>'
+      +'<div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px">'+st+'<span class="bamt">'+b.total.toLocaleString()+' ฿</span></div></div>';
+  }).join('');
+}
+// AUTH
+function doLogin(){
+  var email=document.getElementById('lEmail').value.trim().toLowerCase();
+  var pass=document.getElementById('lPass').value;
+  var m=mem.find(function(m){return m.email===email&&m.pass===pass;});
+  if(!m){notif('อีเมลหรือรหัสผ่านไม่ถูกต้อง',true);return;}
+  cu=m;localStorage.setItem('v369_s',m.email);
+  closeA('loginMod');
+  document.getElementById('lEmail').value='';document.getElementById('lPass').value='';
+  updHdr();notif('ยินดีต้อนรับ '+m.name+' 👋');
+}
+function doReg(){
+  var name=document.getElementById('rName').value.trim();
+  var phone=document.getElementById('rPhone').value.trim();
+  var email=document.getElementById('rEmail').value.trim().toLowerCase();
+  var pass=document.getElementById('rPass').value;
+  if(!name||!phone||!email||!pass){notif('กรุณากรอกข้อมูลให้ครบ',true);return;}
+  if(pass.length<6){notif('รหัสผ่านอย่างน้อย 6 ตัว',true);return;}
+  if(mem.find(function(m){return m.email===email;})){notif('อีเมลนี้ถูกใช้แล้ว',true);return;}
+  var m={name:name,phone:phone,email:email,pass:pass,joined:new Date().toISOString()};
+  mem.push(m);sv();
+  cu=m;localStorage.setItem('v369_s',m.email);
+  closeA('regMod');
+  ['rName','rPhone','rEmail','rPass'].forEach(function(id){document.getElementById(id).value='';});
+  bkpMem(m);fbSaveMember(m);updHdr();notif('สมัครสำเร็จ! ยินดีต้อนรับ '+name+' 🎾');
+}
+function showLogin(){document.getElementById("loginMod").classList.add("open");}
+function showReg(){document.getElementById("regMod").classList.add("open");}
+function updHdr(){
+  var el=document.getElementById("ha");
+  var cs=document.getElementById("courtsSection");
+  var lp=document.getElementById("loginPrompt");
+  var ib=document.getElementById("infoBox");
+  if(cu){
+    el.innerHTML="<button class='btn-adm' onclick='openAdmLogin()'>🛡️ Admin</button>"
+      +"<div class='ubadge'><div class='uav'>"+cu.name.charAt(0)+"</div><span style='font-size:13px;color:var(--muted)'>"+cu.name+"</span></div>"
+      +"<button class='btn-o' onclick='doLogout()'>ออกจากระบบ</button>";
+    if(cs)cs.style.display="block";
+    if(lp)lp.style.display="none";
+    if(ib)ib.style.display="none";
+  } else {
+    el.innerHTML="<button class='btn-adm' onclick='openAdmLogin()'>🛡️ Admin</button>"
+      +"<button class='btn-o' onclick='showLogin()'>เข้าสู่ระบบ</button>"
+      +"<button class='btn-p' onclick='showReg()'>สมัครสมาชิก</button>";
+    if(cs)cs.style.display="none";
+    if(lp)lp.style.display="block";
+    if(ib)ib.style.display="block";
+  }
+}
+function doLogout(){cu=null;localStorage.setItem('v369_s','');updHdr();showPg('homePage');notif('ออกจากระบบแล้ว');}
+// FORGOT
+var fpEM='';
+function openForgot(){
+  closeA('loginMod');
+  ['fpEm','fpNP','fpCP'].forEach(function(id){document.getElementById(id).value='';});
+  ['fe1','fe2'].forEach(function(id){document.getElementById(id).style.display='none';});
+  document.getElementById('fs1').className='fstep active';
+  document.getElementById('fs2').className='fstep';
+  fpEM='';openA('forgotMod');
+}
+function fpS1(){
+  var email=document.getElementById('fpEm').value.trim().toLowerCase();
+  var m=mem.find(function(m){return m.email===email;});
+  if(!m){document.getElementById('fe1').style.display='block';return;}
+  document.getElementById('fe1').style.display='none';
+  fpEM=email;
+  document.getElementById('fpFound').textContent='พบบัญชี: '+m.name;
+  document.getElementById('fs1').className='fstep';
+  document.getElementById('fs2').className='fstep active';
+}
+function fpBack(){document.getElementById('fs1').className='fstep active';document.getElementById('fs2').className='fstep';}
+function fpS2(){
+  var np=document.getElementById('fpNP').value;
+  var cp=document.getElementById('fpCP').value;
+  var e=document.getElementById('fe2');
+  if(np.length<6){e.textContent='รหัสผ่านอย่างน้อย 6 ตัว';e.style.display='block';return;}
+  if(np!==cp){e.textContent='รหัสผ่านไม่ตรงกัน';e.style.display='block';return;}
+  e.style.display='none';
+  var idx=mem.findIndex(function(m){return m.email===fpEM;});
+  if(idx<0)return;
+  mem[idx].pass=np;sv();
+  closeA('forgotMod');notif('เปลี่ยนรหัสผ่านสำเร็จ');
+  setTimeout(function(){openA('loginMod');},800);
+}
+// ADMIN
+function openAdmLogin(){document.getElementById('admLo').classList.add('open');}
+function doAdmLogin(){
+  var u=document.getElementById("aUser").value.trim();
+  var p=document.getElementById("aPass").value;
+  var e=document.getElementById("aErr");
+  if(u==='admin'&&p==='admin168'){
+    document.getElementById('admLo').classList.remove('open');
+    showPg('adminPage');
+    // โหลดข้อมูลทั้งหมดจาก Firebase ก่อนแสดง
+    loadAllFromFirebase(function(){admTab('ov');});
+  } else {
+    e.style.display='block';
+    setTimeout(function(){e.style.display='none';},2500);
+  }
+}
+
+function loadAllFromFirebase(cb){
+  // ถ้า Firebase ยังไม่พร้อม รอก่อน
+  if(!window._db||!window._fs||!window._fs.getDocs){
+    var tries=0;
+    var wait=setInterval(function(){
+      tries++;
+      if(window._db&&window._fs&&window._fs.getDocs){
+        clearInterval(wait);
+        doLoad(cb);
+      } else if(tries>20){
+        clearInterval(wait);
+        if(cb)cb();
+      }
+    },200);
+    return;
+  }
+  doLoad(cb);
+}
+
+function doLoad(cb){
+  var done=0;
+  var total=3;
+  function check(){ done++; if(done>=total&&cb)cb(); }
+  window._fs.getDocs(window._fs.collection(window._db,'bookings'))
+    .then(function(s){
+      bkg=s.docs.map(function(d){return Object.assign({},d.data(),{_id:d.id});});
+      sv(); check();
+    }).catch(function(e){console.error('load bookings:',e);check();});
+  window._fs.getDocs(window._fs.collection(window._db,'members'))
+    .then(function(s){
+      mem=s.docs.map(function(d){return Object.assign({},d.data(),{_id:d.id});});
+      sv(); check();
+    }).catch(function(e){console.error('load members:',e);check();});
+  window._fs.getDocs(window._fs.collection(window._db,'packages'))
+    .then(function(s){
+      pkgs=s.docs.map(function(d){return Object.assign({},d.data(),{_id:d.id});});
+      sv(); check();
+    }).catch(function(e){console.error('load packages:',e);check();});
+}
+
+
+function admTab(tab){
+  ['ov','bk','sl','sc','mb','pk'].forEach(function(t){
+    document.getElementById('adm-'+t).style.display=t===tab?'block':'none';
+    document.getElementById('at-'+t).className='anb'+(t===tab?' active':'');
+  });
+  function doRender(){
+    if(tab==='ov')renderOv();
+    else if(tab==='bk')renderBkTbl();
+    else if(tab==='sl')renderSlips();
+    else if(tab==='sc'){setTodayD();renderSch();}
+    else if(tab==='mb')renderMem();
+    else if(tab==='pk')renderAdmPkgs();
+  }
+  loadAllFromFirebase(doRender);
+}
+
+function approve(ref){
+  var idx=bkg.findIndex(function(b){return b.ref===ref;});
+  if(idx<0)return;
+  bkg[idx].status='confirmed';bkg[idx].approvedAt=new Date().toISOString();
+  sv();fbSaveBooking(bkg[idx]);bkpBook(bkg[idx]);notif('อนุมัติ '+ref+' แล้ว');
+  renderSlips();renderBkTbl();renderOv();
+}
+function renderOv(){
+  var conf=bkg.filter(function(b){return b.status==='confirmed';});
+  var pend=bkg.filter(function(b){return b.status==='pending';});
+  // นับรายรับเฉพาะที่จ่ายเงินจริง (ไม่นับ package ที่ total=0)
+  var total=conf.reduce(function(s,b){return s+(b.total||0);},0);
+  var td=new Date();td.setHours(0,0,0,0);
+  var tRev=conf.filter(function(b){return new Date(b.date).toDateString()===td.toDateString();}).reduce(function(s,b){return s+b.total;},0);
+  var cA=conf.filter(function(b){return b.court===1;}).reduce(function(s,b){return s+b.total;},0);
+  var cB=conf.filter(function(b){return b.court===2;}).reduce(function(s,b){return s+b.total;},0);
+  document.getElementById('at-sl').textContent='🧾 สลิป'+(pend.length?' ('+pend.length+')':'');
+  var pkgBkg=bkg.filter(function(b){return b.payMethod==='package';});
+  var normalBkg=bkg.filter(function(b){return b.payMethod!=='package';});
+  document.getElementById('statGrid').innerHTML=
+    '<div class="scard bl"><div class="sic">📋</div><div class="slb">จองทั้งหมด</div><div class="sval">'+bkg.length+'</div><div class="ssub">ครั้ง (แพ็คเกจ '+pkgBkg.length+')</div></div>'
+    +'<div class="scard am"><div class="sic">⏳</div><div class="slb">รอตรวจ</div><div class="sval">'+pend.length+'</div><div class="ssub">รายการ</div></div>'
+    +'<div class="scard pu"><div class="sic">💰</div><div class="slb">รายรับรวม</div><div class="sval">'+total.toLocaleString()+'</div><div class="ssub">บาท (ไม่รวมแพ็คเกจ)</div></div>'
+    +'<div class="scard gn"><div class="sic">📅</div><div class="slb">รายรับวันนี้</div><div class="sval">'+tRev.toLocaleString()+'</div><div class="ssub">บาท</div></div>';
+  var mx=Math.max(cA,cB,1);
+  document.getElementById('revChart').innerHTML=
+    '<div class="rrow"><div class="rlb">🎾 คอร์ด A</div><div class="rtr"><div class="rfill" style="width:'+(cA/mx*100)+'%;background:linear-gradient(90deg,#2979FF,#64B5F6)"></div></div><div class="ram">'+cA.toLocaleString()+' ฿</div></div>'
+    +'<div class="rrow"><div class="rlb">🎾 คอร์ด B</div><div class="rtr"><div class="rfill" style="width:'+(cB/mx*100)+'%;background:linear-gradient(90deg,#2979FF,#64B5F6)"></div></div><div class="ram">'+cB.toLocaleString()+' ฿</div></div>';
+  var rec=bkg.slice().reverse().slice(0,8);
+  document.getElementById('recTbl').innerHTML=rec.length?rec.map(function(b){
+    var d=new Date(b.date);
+    var st=b.status==='confirmed'?'<span class="bcon">✅ ยืนยัน</span>':'<span class="bpen">⏳ รอตรวจ</span>';
+    return '<tr><td><span class="bc">'+b.ref+'</span></td><td>'+b.name+'</td>'
+      +'<td><span class="'+(b.court===1?'bca':'bcb')+'">คอร์ด '+(b.court===1?'A':'B')+'</span></td>'
+      +'<td>'+d.getDate()+' '+MO[d.getMonth()]+' '+(d.getFullYear()+543)+'</td>'
+      +'<td>'+b.sh+':00–'+b.eh+':00</td><td class="amc">'+b.total.toLocaleString()+' ฿</td><td>'+st+'</td></tr>';
+  }).join(''):'<tr><td colspan="7" class="ea">ยังไม่มีการจอง</td></tr>';
+}
+function renderSlips(){
+  // เรียงล่าสุดก่อน ใช้ submittedAt หรือ at
+  var pend=bkg.filter(function(b){return b.status==='pending';}).slice().sort(function(a,b){
+    var ta=new Date(a.at||a.submittedAt||0).getTime();
+    var tb=new Date(b.at||b.submittedAt||0).getTime();
+    return tb-ta;
+  });
+  document.getElementById('pendCnt').textContent=pend.length+' รายการ';
+  var atsl=document.getElementById('at-sl');
+  if(atsl)atsl.textContent='🧾 สลิป'+(pend.length?' ('+pend.length+')':'');
+  var c=document.getElementById('slipCards');
+  c.innerHTML='';
+  if(!pend.length){
+    c.innerHTML='<div style="color:#334155;font-size:13px;padding:30px;text-align:center;grid-column:1/-1">✅ ไม่มีสลิปรออนุมัติ</div>';
+    return;
+  }
+  pend.forEach(function(b){
+    var d=new Date(b.date);
+    // ดึงสลิปจากทุก source: base64 local > Drive URL > localStorage
+    var slipSrc=b.slip||b.slipDriveUrl||localStorage.getItem('slip_'+b.ref)||localStorage.getItem('slipUrl_'+b.ref)||'';
+    var card=document.createElement('div');
+    card.style.cssText='background:#0F172A;border:1px solid #1E293B;border-radius:12px;overflow:hidden';
+    // info
+    var info=document.createElement('div');
+    info.style.cssText='padding:14px;border-bottom:1px solid #1E293B';
+    info.innerHTML='<div style="display:flex;justify-content:space-between;margin-bottom:8px"><span class="bc" style="font-size:14px">'+b.ref+'</span><span class="bpen">⏳ รอตรวจ</span></div>'
+      +'<div style="font-size:12px;color:#64748B">'+b.name+'</div>'
+      +'<div style="font-size:12px;color:#94A3B8;margin-top:4px">🎾 คอร์ด '+(b.court===1?'A':'B')+' · '+d.getDate()+' '+MO[d.getMonth()]+'</div>'
+      +'<div style="font-size:12px;color:#94A3B8">⏰ '+b.sh+':00–'+b.eh+':00 น.</div>'
+      +'<div style="font-size:15px;font-weight:700;color:#FBBF24;margin-top:6px">'+b.total.toLocaleString()+' บาท</div>';
+    card.appendChild(info);
+    // slip
+    var slipDiv=document.createElement('div');
+    slipDiv.style.cssText='padding:12px';
+    if(slipSrc){
+      var isDriveUrl=slipSrc.indexOf('drive.google.com')>=0||slipSrc.indexOf('https://')===0;
+      var img=document.createElement('img');
+      // Drive URL ต้องแปลงเป็น thumbnail URL
+      if(isDriveUrl){
+        var fileId=slipSrc.match(/\/d\/([^\/\?]+)/);
+        img.src=fileId?'https://drive.google.com/thumbnail?id='+fileId[1]+'&sz=w400':slipSrc;
+      } else {
+        img.src=slipSrc;
+      }
+      img.style.cssText='width:100%;max-height:180px;object-fit:contain;border-radius:8px;border:1px solid #334155;cursor:pointer';
+      img.onerror=function(){
+        // ถ้าโหลดไม่ได้ แสดงปุ่มเปิด Drive แทน
+        this.style.display='none';
+        var lnk=document.createElement('a');
+        lnk.href=slipSrc;lnk.target='_blank';
+        lnk.style.cssText='display:block;text-align:center;padding:12px;background:#1e3a5f;border-radius:8px;color:#60a5fa;font-size:13px;text-decoration:none;font-weight:600';
+        lnk.textContent='📎 เปิดสลิปใน Google Drive';
+        slipDiv.appendChild(lnk);
+      };
+      (function(src,ref){img.onclick=function(){
+        if(src.indexOf('http')===0){window.open(src,'_blank');}
+        else{viewSlipByRef(ref);}
+      };})(slipSrc,b.ref);
+      var cap=document.createElement('div');
+      cap.style.cssText='font-size:10px;color:#475569;margin-top:4px;text-align:center';
+      cap.textContent='คลิกดูขนาดเต็ม';
+      slipDiv.appendChild(img);
+      slipDiv.appendChild(cap);
+    } else {
+      slipDiv.style.cssText='padding:12px;text-align:center';
+      var noSlipDiv=document.createElement('div');
+      noSlipDiv.style.cssText='color:#475569;font-size:12px;padding:10px;background:#0f172a;border-radius:8px;border:1px dashed #334155';
+      noSlipDiv.textContent='⚠️ ไม่พบสลิป (ลูกค้าอาจส่งจากเครื่องอื่น)';
+      slipDiv.appendChild(noSlipDiv);
+    }
+    card.appendChild(slipDiv);
+    // approve btn
+    var btnDiv=document.createElement('div');
+    btnDiv.style.cssText='padding:12px;border-top:1px solid #1E293B';
+    var btn=document.createElement('button');
+    btn.className='btn-apv';
+    btn.style.cssText='width:100%;padding:10px';
+    btn.textContent='✅ อนุมัติการจอง';
+    (function(ref){btn.onclick=function(){approve(ref);};})(b.ref);
+    btnDiv.appendChild(btn);
+    card.appendChild(btnDiv);
+    c.appendChild(card);
+  });
+}
+
+
+function viewSlipByRef(ref){
+  var b=bkg.find(function(x){return x.ref===ref;});
+  var src=(b&&b.slip)||localStorage.getItem('slip_'+ref)||'';
+  if(src){document.getElementById('slFullImg').src=src;document.getElementById('slFull').classList.add('open');}
+  else{notif('ไม่พบสลิป - ลูกค้าอาจส่งจากเครื่องอื่น',true);}
+}
+
+function renderBkTbl(){
+  var q=(document.getElementById('srch').value||'').toLowerCase();
+  var fc=document.getElementById('fcourt').value;
+  var fs=document.getElementById('fstat').value;
+  // เรียงล่าสุดก่อนด้วย at/submittedAt
+  var sorted=bkg.slice().sort(function(a,b){
+    var ta=new Date(a.at||a.submittedAt||0).getTime();
+    var tb=new Date(b.at||b.submittedAt||0).getTime();
+    return tb-ta;
+  });
+  var fl=sorted.filter(function(b){
+    var ok=!q||(b.ref+b.name+b.user).toLowerCase().indexOf(q)>=0;
+    return ok&&(!fc||String(b.court)===fc)&&(!fs||b.status===fs);
+  });
+  document.getElementById('bkTbl').innerHTML=fl.length?fl.map(function(b){
+    var d=new Date(b.date);
+    var at=b.at||b.submittedAt;
+    var atStr=at?'<div style="font-size:10px;color:#475569;margin-top:1px">'+new Date(at).toLocaleDateString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</div>':'';
+    var st=b.status==='confirmed'?'<span class="bcon">✅</span>':'<span class="bpen">⏳</span>';
+    var slipSrc=b.slipDriveUrl||localStorage.getItem('slipUrl_'+b.ref)||b.slip||localStorage.getItem('slip_'+b.ref)||'';
+    var th='';
+    if(slipSrc&&slipSrc.indexOf('http')===0){
+      th='<a href="'+slipSrc+'" target="_blank" style="color:#60a5fa;font-size:11px;text-decoration:none;display:block;text-align:center">📎 ดูสลิป</a>';
+    } else if(slipSrc){
+      th='<img class="slip-th" src="'+slipSrc+'" onclick="viewSl(\''+b.ref+'\')" title="ดูสลิป">';
+    } else {
+      th='<span style="color:#334155;font-size:11px">ไม่มี</span>';
+    }
+    var ab=b.status==='pending'?'<button class="btn-apv" onclick="approve(\''+b.ref+'\')">อนุมัติ</button>':'-';
+    var editBtn='<button onclick="openEditBk(\''+b.ref+'\')" style="margin-top:4px;display:block;width:100%;background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.35);color:#60a5fa;padding:4px 8px;border-radius:6px;font-family:Kanit,sans-serif;font-size:11px;cursor:pointer">✏️ แก้ไข</button>';
+    return '<tr><td><span class="bc">'+b.ref+'</span>'+atStr+'</td><td>'+b.name+'</td>'
+      +'<td><span class="'+(b.court===1?'bca':'bcb')+'">คอร์ด '+(b.court===1?'A':'B')+'</span></td>'
+      +'<td>'+d.getDate()+' '+MO[d.getMonth()]+'</td>'
+      +'<td>'+b.sh+':00–'+b.eh+':00</td><td class="amc">'+b.total.toLocaleString()+' ฿</td>'
+      +'<td>'+th+'</td><td>'+st+'</td><td>'+ab+editBtn+'</td></tr>';
+  }).join(''):'<tr><td colspan="9" class="ea">ไม่พบการจอง</td></tr>';
+}
+function viewSl(ref){var b=bkg.find(function(b){return b.ref===ref;});if(b&&b.slip){document.getElementById('slFullImg').src=b.slip;document.getElementById('slFull').classList.add('open');}}
+function setTodayD(){var t=new Date();document.getElementById('scDate').value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}
+function renderSch(){
+  var val=document.getElementById('scDate').value;if(!val)return;
+  var p=val.split('-'),sel=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));
+  var hrs=[];for(var i=0;i<12;i++)hrs.push(i+10);
+  var html='<div class="shd"></div>';
+  hrs.forEach(function(h){html+='<div class="shd">'+h+':00</div>';});
+  [1,2].forEach(function(court){
+    html+='<div class="slbl">🎾 '+(court===1?'A':'B')+'</div>';
+    hrs.forEach(function(h){
+      var b=bkg.find(function(bk){return bk.court===court&&new Date(bk.date).toDateString()===sel.toDateString()&&h>=bk.sh&&h<bk.eh;});
+      if(!b)html+='<div class="sfree">ว่าง</div>';
+      else if(b.status==='pending')html+='<div class="spnd">⏳<br>'+(b.name||'').split(' ')[0]+'</div>';
+      else html+='<div class="stkn">✅<br>'+(b.name||'').split(' ')[0]+'</div>';
+    });
+  });
+  document.getElementById('schGrid').innerHTML=html;
+}
+function renderMem(){
+  document.getElementById('memCnt').textContent=mem.length+' คน';
+  document.getElementById('memTbl').innerHTML=mem.length?mem.map(function(m,i){
+    var mb=bkg.filter(function(b){return b.user===m.email;});
+    var rev=mb.filter(function(b){return b.status==='confirmed';}).reduce(function(s,b){return s+b.total;},0);
+    return '<tr><td style="color:#475569">'+(i+1)+'</td><td><span class="bc">'+m.name+'</span></td>'
+      +'<td style="font-size:11px;color:#64748B">'+m.email+'</td><td>'+(m.phone||'-')+'</td>'
+      +'<td style="text-align:center">'+mb.length+' ครั้ง</td><td class="amc">'+rev.toLocaleString()+' ฿</td></tr>';
+  }).join(''):'<tr><td colspan="6" class="ea">ยังไม่มีสมาชิก</td></tr>';
+}
+// NAV
+function showPg(id){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});document.getElementById(id).classList.add('active');if(id==='bookPage'){buildDS();buildTG();updSum();}}
+function goBook(court){if(!cu){openA('loginMod');return;}selCt=court;selSlots=[];showPg('bookPage');selCourt(court);}
+function swTab(tab){
+  document.querySelectorAll('.ntab').forEach(function(t,i){t.classList.toggle('active',(i===0&&tab==='book')||(i===1&&tab==='myb'));});
+  document.getElementById('bookTab').style.display=tab==='book'?'block':'none';
+  document.getElementById('mybTab').style.display=tab==='myb'?'block':'none';
+  if(tab==='myb')buildMyB();
+}
+function openA(id){var el=document.getElementById(id);el.classList.add('open');if(el.classList.contains('overlay')){el.scrollTop=0;}}
+function closeA(id){document.getElementById(id).classList.remove('open');}
+function swMod(a,b){closeA(a);openA(b);}
+document.querySelectorAll('.overlay,.auth-overlay,.adm-lo-ov,.slov').forEach(function(el){el.addEventListener('click',function(e){if(e.target===el)el.classList.remove('open');});});
+var nT;
+function notif(msg,err){
+  var el=document.getElementById('notif');
+  document.getElementById('nMsg').textContent=msg;
+  document.getElementById('nIc').textContent=err?'⚠️':'✅';
+  el.className='notif show'+(err?' err':'');
+  clearTimeout(nT);nT=setTimeout(function(){el.classList.remove('show');},3500);
+}
+// BACKUP
+function bkpBook(b){
+  if(!GAS)return;
+  var d=Object.assign({},b);delete d.slip;
+  fetch(GAS,{method:'POST',body:JSON.stringify(Object.assign({action:'saveBooking'},d,{startHour:b.sh,endHour:b.eh,duration:b.dur}))}).catch(function(){});
+}
+function bkpSlip(ref,b64){
+  if(!GAS||!b64)return;
+  fetch(GAS,{method:'POST',body:JSON.stringify({action:'saveSlip',ref:ref,imageBase64:b64})})
+    .then(function(r){return r.json();})
+    .then(function(res){
+      if(res&&res.slipUrl){
+        var idx=bkg.findIndex(function(b){return b.ref===ref;});
+        if(idx>=0){
+          bkg[idx].slipDriveUrl=res.slipUrl;
+          sv();
+          if(window._db&&window._fs&&bkg[idx]._id){
+            window._fs.updateDoc(window._fs.doc(window._db,'bookings',bkg[idx]._id),{slipDriveUrl:res.slipUrl}).catch(function(){});
+          }
+        }
+        try{localStorage.setItem('slipUrl_'+ref, res.slipUrl);}catch(e){}
+      }
+    }).catch(function(){});
+}
+function bkpMem(m){
+  if(!GAS)return;
+  fetch(GAS,{method:'POST',body:JSON.stringify({action:'saveMember',name:m.name,email:m.email,phone:m.phone})}).catch(function(){});
+}
+function exportSheets(){
+  if(!GAS){notif('ไม่มี GAS URL',true);return;}
+  notif('📤 กำลัง export...');
+  var ok=0;
+  bkg.forEach(function(b){
+    var d=Object.assign({},b);delete d.slip;
+    fetch(GAS,{method:'POST',body:JSON.stringify(Object.assign({action:'saveBooking'},d,{startHour:b.sh,endHour:b.eh,duration:b.dur,slipUrl:b.slipDriveUrl||''}))})
+      .then(function(){ok++;}).catch(function(){});
+  });
+  mem.forEach(function(m){
+    fetch(GAS,{method:'POST',body:JSON.stringify({action:'saveMember',name:m.name,email:m.email,phone:m.phone})}).catch(function(){});
+  });
+  pkgs.forEach(function(p){
+    var d=Object.assign({},p);delete d.slip;delete d._id;
+    fetch(GAS,{method:'POST',body:JSON.stringify(Object.assign({action:'savePackage'},d))}).catch(function(){});
+  });
+  setTimeout(function(){notif('✅ Export เสร็จแล้ว (bookings + members + packages)');},1500);
+}
+
+var editBkRef='',editBkCourt=1;
+function openEditBk(ref){
+  var b=bkg.find(function(x){return x.ref===ref;});
+  if(!b)return;
+  editBkRef=ref;
+  document.getElementById('editBkRef').textContent='Ref: '+ref+' · '+b.name;
+  // set date
+  var d=new Date(b.date);
+  var ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  document.getElementById('editBkDate').value=ds;
+  // set court
+  setEditCourt(b.court||1);
+  // set time
+  document.getElementById('editBkSh').value=String(b.sh);
+  document.getElementById('editBkEh').value=String(b.eh);
+  calcEditTotal();
+  // listeners
+  document.getElementById('editBkSh').onchange=calcEditTotal;
+  document.getElementById('editBkEh').onchange=calcEditTotal;
+  document.getElementById('editBkDate').onchange=calcEditTotal;
+  openA('editBkMod');
+}
+function setEditCourt(n){
+  editBkCourt=n;
+  var a=document.getElementById('editCtA');
+  var b=document.getElementById('editCtB');
+  if(n===1){
+    a.style.cssText='flex:1;padding:10px;border-radius:8px;border:2px solid #2563eb;background:rgba(37,99,235,.2);color:#60a5fa;font-family:Kanit,sans-serif;font-size:13px;font-weight:700;cursor:pointer';
+    b.style.cssText='flex:1;padding:10px;border-radius:8px;border:1px solid #334155;background:transparent;color:#64748B;font-family:Kanit,sans-serif;font-size:13px;font-weight:700;cursor:pointer';
+  } else {
+    b.style.cssText='flex:1;padding:10px;border-radius:8px;border:2px solid #8b5cf6;background:rgba(139,92,246,.2);color:#a78bfa;font-family:Kanit,sans-serif;font-size:13px;font-weight:700;cursor:pointer';
+    a.style.cssText='flex:1;padding:10px;border-radius:8px;border:1px solid #334155;background:transparent;color:#64748B;font-family:Kanit,sans-serif;font-size:13px;font-weight:700;cursor:pointer';
+  }
+  calcEditTotal();
+}
+function calcEditTotal(){
+  var dateVal=document.getElementById('editBkDate').value;
+  var sh=parseInt(document.getElementById('editBkSh').value);
+  var eh=parseInt(document.getElementById('editBkEh').value);
+  if(!dateVal||eh<=sh){document.getElementById('editBkTotal').textContent='เวลาไม่ถูกต้อง';return;}
+  var p=dateVal.split('-');
+  var dt=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));
+  var slots=[];for(var h=sh;h<eh;h++)slots.push(h);
+  var total=ct(dt,slots);
+  document.getElementById('editBkTotal').textContent=total.toLocaleString()+' ฿';
+}
+function saveEditBk(){
+  var dateVal=document.getElementById('editBkDate').value;
+  var sh=parseInt(document.getElementById('editBkSh').value);
+  var eh=parseInt(document.getElementById('editBkEh').value);
+  if(!dateVal){notif('กรุณาเลือกวันที่',true);return;}
+  if(eh<=sh){notif('เวลาสิ้นสุดต้องมากกว่าเวลาเริ่ม',true);return;}
+  var p=dateVal.split('-');
+  var dt=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));
+  var slots=[];for(var h=sh;h<eh;h++)slots.push(h);
+  var total=ct(dt,slots);
+  var dur=eh-sh;
+  var idx=bkg.findIndex(function(b){return b.ref===editBkRef;});
+  if(idx<0){notif('ไม่พบการจอง',true);return;}
+  bkg[idx].court=editBkCourt;
+  bkg[idx].date=dt.toDateString();
+  bkg[idx].ds=fd(dt);
+  bkg[idx].sh=sh;
+  bkg[idx].eh=eh;
+  bkg[idx].dur=dur;
+  bkg[idx].total=total;
+  bkg[idx].editedAt=new Date().toISOString();
+  bkg[idx].editedBy='admin';
+  sv();
+  fbSaveBooking(bkg[idx]);
+  bkpBook(bkg[idx]);
+  closeA('editBkMod');
+  notif('✅ แก้ไขการจอง '+editBkRef+' แล้ว');
+  renderBkTbl();renderOv();
+}
+// INIT
+function startApp(){
+  ld();
+  var s=localStorage.getItem('v369_s')||'';
+  cu=mem.find(function(m){return m.email===s;})||null;
+  updHdr();
+  selDt=new Date();selDt.setHours(0,0,0,0);
+  buildDS();buildTG();
+  if(window._db){fbListen();}
+}
+window.addEventListener('fb-ready',function(){startApp();});
+if(window._db){startApp();}
+else{setTimeout(function(){if(!window._db)startApp();},3000);}
+</script>
+
+<!-- EDIT BOOKING MODAL -->
+<div class="overlay" id="editBkMod">
+  <div class="modal" style="min-height:auto">
+    <button class="mcl" onclick="closeA('editBkMod')">✕</button>
+    <h2 style="margin-bottom:4px">✏️ แก้ไขการจอง</h2>
+    <div style="font-size:12px;color:#64748B;margin-bottom:16px" id="editBkRef"></div>
+
+    <div style="margin-bottom:12px">
+      <label style="font-size:11px;color:#64748B;font-weight:700;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:5px">คอร์ด</label>
+      <div style="display:flex;gap:8px">
+        <button id="editCtA" onclick="setEditCourt(1)" style="flex:1;padding:10px;border-radius:8px;border:2px solid #2563eb;background:rgba(37,99,235,.2);color:#60a5fa;font-family:Kanit,sans-serif;font-size:13px;font-weight:700;cursor:pointer">🎾 คอร์ด A</button>
+        <button id="editCtB" onclick="setEditCourt(2)" style="flex:1;padding:10px;border-radius:8px;border:1px solid #334155;background:transparent;color:#64748B;font-family:Kanit,sans-serif;font-size:13px;font-weight:700;cursor:pointer">🎾 คอร์ด B</button>
+      </div>
+    </div>
+
+    <div style="margin-bottom:12px">
+      <label style="font-size:11px;color:#64748B;font-weight:700;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:5px">วันที่</label>
+      <input type="date" id="editBkDate" style="width:100%;background:#1E293B;border:1px solid #334155;color:#F1F5F9;padding:10px 12px;border-radius:8px;font-family:Kanit,sans-serif;font-size:14px;outline:none;box-sizing:border-box">
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+      <div>
+        <label style="font-size:11px;color:#64748B;font-weight:700;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:5px">เวลาเริ่ม</label>
+        <select id="editBkSh" style="width:100%;background:#1E293B;border:1px solid #334155;color:#F1F5F9;padding:10px 12px;border-radius:8px;font-family:Kanit,sans-serif;font-size:14px;outline:none">
+          <option value="10">10:00</option><option value="11">11:00</option><option value="12">12:00</option>
+          <option value="13">13:00</option><option value="14">14:00</option><option value="15">15:00</option>
+          <option value="16">16:00</option><option value="17">17:00</option><option value="18">18:00</option>
+          <option value="19">19:00</option><option value="20">20:00</option><option value="21">21:00</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:11px;color:#64748B;font-weight:700;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:5px">เวลาสิ้นสุด</label>
+        <select id="editBkEh" style="width:100%;background:#1E293B;border:1px solid #334155;color:#F1F5F9;padding:10px 12px;border-radius:8px;font-family:Kanit,sans-serif;font-size:14px;outline:none">
+          <option value="11">11:00</option><option value="12">12:00</option><option value="13">13:00</option>
+          <option value="14">14:00</option><option value="15">15:00</option><option value="16">16:00</option>
+          <option value="17">17:00</option><option value="18">18:00</option><option value="19">19:00</option>
+          <option value="20">20:00</option><option value="21">21:00</option><option value="22">22:00</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="background:#0F172A;border:1px solid #1E293B;border-radius:8px;padding:12px;margin-bottom:16px">
+      <div style="font-size:12px;color:#64748B;margin-bottom:4px">ยอดใหม่ (คำนวณอัตโนมัติ)</div>
+      <div style="font-size:22px;font-weight:800;color:#FBBF24" id="editBkTotal">0 ฿</div>
+    </div>
+
+    <button onclick="saveEditBk()" style="width:100%;padding:13px;background:linear-gradient(135deg,#2979FF,#E91E8C);border:none;color:#fff;border-radius:8px;font-family:Kanit,sans-serif;font-size:14px;font-weight:700;cursor:pointer">💾 บันทึกการแก้ไข</button>
+  </div>
+</div>
+</body>
+</html>
